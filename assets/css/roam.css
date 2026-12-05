@@ -1,0 +1,1017 @@
+/* ============================ ROAMELLER THEME (SCROLL-CRAFT) ============================ */
+:root[data-mode="roam"] {
+  --paper: #F1E4CC;
+  --paper-2: #E9D9B9;
+  --kraft: #D8C19A;
+  --surface: #FBF4E4;
+  --surface-2: #F4EAD2;
+  --line: #C9B58C;
+  --ink: #2E261E;
+  --muted: #6B5C49;
+  --accent: #B4532A;      /* campfire */
+  --accent-ink: #FBF4E4;
+  --accent-2: #3F6212;    /* moss */
+  --water: #1E4E5F;       /* stream */
+  --coffee-dark: #3A1E0C;
+  --coffee-amber: #7A441C;
+  --crema: #C88A4B;
+  --radius: 3px;
+  --maxw: 1120px;
+  --font-display: "Fraunces", "Newsreader", Georgia, serif;
+  --font-body: "Newsreader", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-hand: "Caveat", "Segoe Script", cursive;
+  color-scheme: light;
+}
+
+[data-mode="roam"] body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.06rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* kraft grain + subtle contour backdrop */
+[data-mode="roam"] body::before {
+  content: ""; position: fixed; inset: 0; z-index: -2; pointer-events: none;
+  background-color: var(--paper);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.055'/%3E%3C/svg%3E");
+}
+
+[data-mode="roam"] h1,
+[data-mode="roam"] h2,
+[data-mode="roam"] h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+}
+
+[data-mode="roam"] .kicker {
+  color: var(--accent-2);
+}
+
+/* header & scroll progress bar */
+[data-mode="roam"] .site-header {
+  background: color-mix(in srgb, var(--paper) 88%, transparent);
+  border-bottom: 1px dashed var(--line);
+}
+[data-mode="roam"] .brand-mark { color: var(--accent); }
+[data-mode="roam"] .brand { font-family: var(--font-display); }
+[data-mode="roam"] .card {
+  background: var(--surface);
+  border-color: var(--line);
+  box-shadow: 3px 4px 0 color-mix(in srgb, var(--kraft) 55%, transparent);
+}
+[data-mode="roam"] .btn-primary { background: var(--accent); color: var(--accent-ink); }
+[data-mode="roam"] .chip {
+  background: color-mix(in srgb, var(--accent-2) 12%, transparent);
+  color: var(--accent-2);
+  border-color: color-mix(in srgb, var(--accent-2) 30%, transparent);
+}
+
+.roam-scroll-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 70;
+  background: var(--accent);
+  transform-origin: left center;
+  transform: scaleX(var(--scroll-p, 0));
+  pointer-events: none;
+}
+
+.hand { font-family: var(--font-hand); font-size: 1.28rem; color: var(--accent); }
+.margin-note { font-family: var(--font-hand); font-size: 1.15rem; color: var(--accent-2); transform: rotate(-1.5deg); display: inline-block; }
+
+/* ============================ ACT I: DEPARTURE HERO ============================ */
+.roam-hero {
+  position: relative;
+  min-height: clamp(520px, 80svh, 740px);
+  display: grid;
+  align-items: center;
+  overflow: hidden;
+  padding-block: clamp(3rem, 7vw, 5.5rem);
+  border-bottom: 1px dashed var(--line);
+}
+
+.hero-contours {
+  position: absolute;
+  inset: -12% -6%;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.42;
+  transform: translate3d(0, calc(var(--hero-p, 0) * -48px), 0);
+  will-change: transform;
+}
+
+.hero-contours svg {
+  width: 100%;
+  height: 100%;
+}
+
+.roam-hero-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 2rem;
+  align-items: end;
+}
+
+@media (min-width: 860px) {
+  .roam-hero-grid {
+    grid-template-columns: minmax(0, 1.35fr) minmax(240px, 0.65fr);
+  }
+}
+
+.roam-hero h1 {
+  font-size: clamp(2.5rem, 6.5vw, 4.7rem);
+  letter-spacing: -0.02em;
+  line-height: 1.03;
+  margin-top: 0.55rem;
+}
+
+.roam-hero .lead {
+  max-width: 58ch;
+  color: var(--muted);
+  font-size: clamp(1.06rem, 2vw, 1.3rem);
+  margin-top: 1rem;
+}
+
+.alt-gauge {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.1rem 1.2rem;
+  box-shadow: 4px 5px 0 color-mix(in srgb, var(--kraft) 60%, transparent);
+  display: grid;
+  gap: 0.55rem;
+}
+
+.alt-gauge-label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--accent-2);
+}
+
+.alt-gauge-num {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 2.7rem);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--ink);
+}
+
+.alt-gauge-num span {
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  color: var(--accent);
+  margin-left: 0.25rem;
+}
+
+.alt-gauge-bar {
+  height: 4px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+
+.alt-gauge-fill {
+  height: 100%;
+  background: var(--accent);
+  transform-origin: left center;
+  transform: scaleX(calc(0.18 + var(--hero-p, 0) * 0.82));
+}
+
+.alt-gauge-coords {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--muted);
+  display: flex;
+  justify-content: space-between;
+}
+
+.scroll-cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.scroll-cue-line {
+  width: 28px;
+  height: 1px;
+  background: var(--accent);
+}
+
+/* ============================ ACT II: PINNED SPLIT TRAIL ATLAS ============================ */
+.trail-act {
+  padding-block: clamp(3.5rem, 8vw, 6rem);
+  border-bottom: 1px dashed var(--line);
+}
+
+.trail-stage {
+  display: grid;
+  gap: 2rem;
+  align-items: start;
+}
+
+@media (min-width: 900px) {
+  .trail-stage {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: 2.5rem;
+  }
+}
+
+.trail-pin {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  box-shadow: 4px 5px 0 color-mix(in srgb, var(--kraft) 55%, transparent);
+}
+
+@media (min-width: 900px) {
+  .trail-pin {
+    position: sticky;
+    top: 86px;
+  }
+}
+
+.trail-pin-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.trail-stage-idx {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.atlas-svg {
+  width: 100%;
+  height: 210px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  display: block;
+}
+
+.atlas-route {
+  stroke-dasharray: 100;
+  stroke-dashoffset: var(--route-dash, 0);
+  transition: stroke-dashoffset 0.55s cubic-bezier(.22,.8,.22,1);
+}
+
+.trail-pin-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  margin-top: 0.9rem;
+}
+
+.trail-stat {
+  background: var(--surface);
+  padding: 0.55rem 0.6rem;
+}
+
+.trail-stat small {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+.trail-stat b {
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+  color: var(--ink);
+}
+
+.trail-pin-note {
+  margin-top: 0.85rem;
+  font-size: 0.96rem;
+  color: var(--ink);
+  line-height: 1.5;
+}
+
+.trail-chapters {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.trail-chapter {
+  width: 100%;
+  text-align: left;
+  padding: 1.15rem 1.2rem;
+  background: color-mix(in srgb, var(--surface) 65%, transparent);
+  border: 1px solid var(--line);
+  border-left: 3px solid transparent;
+  border-radius: var(--radius);
+  transition: background 0.2s, border-color 0.2s, transform 0.2s;
+}
+
+.trail-chapter:hover {
+  background: var(--surface);
+  border-color: var(--accent);
+}
+
+.trail-chapter.is-active {
+  background: var(--surface);
+  border-color: var(--line);
+  border-left-color: var(--accent);
+  box-shadow: 3px 4px 0 color-mix(in srgb, var(--kraft) 55%, transparent);
+}
+
+.trail-chapter-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.35rem;
+}
+
+.trail-chapter-num {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.trail-chapter.is-active .trail-chapter-num {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.route-badge {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.18rem 0.48rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+}
+.route-badge.trekking { color: var(--accent-2); border-color: var(--accent-2); }
+.route-badge.selfDrive { color: var(--water); border-color: var(--water); }
+
+.trail-chapter h3 {
+  font-size: 1.18rem;
+}
+
+.trail-chapter-meta {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--muted);
+  margin-top: 0.25rem;
+}
+
+.trail-chapter-note {
+  font-size: 0.92rem;
+  color: var(--muted);
+  margin-top: 0.45rem;
+  line-height: 1.5;
+}
+
+.trail-chapter.is-active .trail-chapter-note {
+  color: var(--ink);
+}
+
+/* ============================ ACT III: HORIZONTAL FILMSTRIP RAIL ============================ */
+.reel-act {
+  border-bottom: 1px dashed var(--line);
+  padding-block: clamp(3rem, 6vw, 4.5rem);
+}
+
+@media (min-width: 900px) {
+  .reel-act {
+    padding-block: 0;
+  }
+  .reel-runway {
+    height: 220vh;
+    position: relative;
+  }
+  .reel-sticky {
+    position: sticky;
+    top: 64px;
+    min-height: calc(100svh - 64px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    overflow: hidden;
+    padding-block: 2rem;
+  }
+}
+
+.reel-viewport {
+  overflow: hidden;
+}
+
+.reel-track {
+  display: flex;
+  gap: 1.25rem;
+  will-change: transform;
+  transform: translate3d(calc(var(--reel-x, 0) * -1px), 0, 0);
+}
+
+@media (max-width: 899px) {
+  .reel-viewport {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 0.75rem;
+  }
+  .reel-track {
+    transform: none !important;
+    width: max-content;
+  }
+  .stamp {
+    scroll-snap-align: start;
+  }
+}
+
+.stamp {
+  flex: 0 0 clamp(235px, 26vw, 290px);
+  position: relative;
+  background: var(--surface);
+  padding: 0.7rem;
+  border: 1px dashed var(--line);
+  box-shadow: 3px 4px 0 color-mix(in srgb, var(--kraft) 55%, transparent);
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.stamp:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent);
+}
+
+.film-frame {
+  aspect-ratio: 16/10;
+  background:
+    radial-gradient(circle at 30% 30%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 62%),
+    linear-gradient(135deg, var(--surface-2), var(--kraft));
+  border-radius: 2px;
+  position: relative;
+  overflow: hidden;
+  border: 6px solid #1c1814;
+}
+
+.film-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(90deg, transparent 0 11px, rgba(0,0,0,.18) 11px 13px);
+  opacity: 0.22;
+}
+
+.stamp .tag {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-top: 0.55rem;
+}
+
+.stamp .cap {
+  font-family: var(--font-hand);
+  font-size: 1.18rem;
+  margin-top: 0.25rem;
+  color: var(--ink);
+}
+
+.reel-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 1.4rem;
+}
+
+.reel-meter {
+  flex: 1 1 160px;
+  max-width: 240px;
+  height: 2px;
+  background: var(--line);
+  position: relative;
+}
+
+.reel-meter-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--accent);
+  transform-origin: left center;
+  transform: scaleX(var(--reel-p, 0));
+}
+
+/* ============================ ACT IV (PEAK): FIELD COFFEE LAB ============================ */
+.coffee-act {
+  padding-block: clamp(3.5rem, 8vw, 6.5rem);
+  border-bottom: 1px dashed var(--line);
+  background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--surface-2) 55%, transparent), transparent);
+}
+
+.brew-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.brew-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--muted);
+  transition: border-color 0.15s, color 0.15s, background 0.15s;
+}
+
+.brew-tab:hover {
+  border-color: var(--accent);
+  color: var(--ink);
+}
+
+.brew-tab.is-active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+  box-shadow: 3px 3px 0 color-mix(in srgb, var(--ink) 25%, transparent);
+}
+
+.brew-tab small {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  opacity: 0.8;
+}
+
+.brew-lab-grid {
+  display: grid;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+@media (min-width: 880px) {
+  .brew-lab-grid {
+    grid-template-columns: minmax(300px, 0.95fr) minmax(0, 1.05fr);
+  }
+}
+
+.brew-stage-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  box-shadow: 4px 5px 0 color-mix(in srgb, var(--kraft) 60%, transparent);
+}
+
+.brew-stage-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--muted);
+  padding-bottom: 0.7rem;
+  border-bottom: 1px dashed var(--line);
+}
+
+.brew-clock {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.brew-phase-pill {
+  padding: 0.18rem 0.5rem;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  border-radius: 999px;
+  font-size: 0.66rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.brew-svg-wrap {
+  display: grid;
+  place-items: center;
+  padding: 1rem 0.5rem 0.4rem;
+}
+
+.brew-svg {
+  width: min(270px, 100%);
+  height: 280px;
+  overflow: visible;
+}
+
+.brew-controls {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+  padding-top: 0.85rem;
+  border-top: 1px dashed var(--line);
+}
+
+.brew-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.brew-scrubber {
+  width: 100%;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.brew-scrub-hint {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--muted);
+}
+
+/* ---- V60 Physics Animations ---- */
+.v60-kettle {
+  transform-origin: 185px 46px;
+  transition: transform 0.35s ease;
+}
+[data-method="v60"][data-phase="bloom"] .v60-kettle,
+[data-method="v60"][data-phase="pour1"] .v60-kettle,
+[data-method="v60"][data-phase="pour2"] .v60-kettle {
+  transform: translate(-18px, 6px) rotate(-24deg);
+}
+[data-method="v60"][data-playing="true"][data-phase="pour1"] .v60-kettle,
+[data-method="v60"][data-playing="true"][data-phase="pour2"] .v60-kettle {
+  animation: kettleSpiral 2.2s ease-in-out infinite;
+}
+@keyframes kettleSpiral {
+  0%, 100% { transform: translate(-18px, 6px) rotate(-24deg); }
+  50% { transform: translate(-6px, 2px) rotate(-20deg); }
+}
+
+.v60-stream, .v60-drip, .v60-co2 {
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+[data-method="v60"][data-phase="bloom"] .v60-stream,
+[data-method="v60"][data-phase="pour1"] .v60-stream,
+[data-method="v60"][data-phase="pour2"] .v60-stream {
+  opacity: 0.9;
+  stroke-dasharray: 6 5;
+  animation: streamFlow 0.7s linear infinite;
+}
+[data-method="v60"][data-phase="pour1"] .v60-drip,
+[data-method="v60"][data-phase="pour2"] .v60-drip,
+[data-method="v60"][data-phase="drawdown"] .v60-drip {
+  opacity: 0.95;
+  stroke-dasharray: 4 4;
+  animation: streamFlow 0.9s linear infinite;
+}
+[data-method="v60"][data-phase="bloom"] .v60-co2 {
+  opacity: 1;
+}
+[data-method="v60"][data-playing="true"][data-phase="bloom"] .v60-co2 circle {
+  animation: co2Rise 1.3s ease-out infinite;
+}
+.v60-co2 circle:nth-child(2) { animation-delay: 0.35s; }
+.v60-co2 circle:nth-child(3) { animation-delay: 0.7s; }
+@keyframes streamFlow { to { stroke-dashoffset: -22; } }
+@keyframes co2Rise {
+  0% { transform: translateY(0) scale(0.7); opacity: 0.9; }
+  100% { transform: translateY(-14px) scale(1.25); opacity: 0; }
+}
+
+.v60-slurry {
+  transform-origin: 130px 142px;
+  transform: scaleY(var(--cone-fill, 0.15));
+  transition: transform 0.25s linear;
+}
+.v60-carafe-liq {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  transform: scaleY(var(--bp, 0));
+}
+
+/* ---- Phin Physics Animations ---- */
+.phin-lid {
+  transition: transform 0.4s ease;
+}
+[data-method="phin"][data-phase="bloom"] .phin-lid,
+[data-method="phin"][data-phase="pour"] .phin-lid {
+  transform: translate(34px, -22px) rotate(18deg);
+}
+.phin-stream {
+  opacity: 0;
+}
+[data-method="phin"][data-phase="bloom"] .phin-stream,
+[data-method="phin"][data-phase="pour"] .phin-stream {
+  opacity: 0.85;
+  stroke-dasharray: 5 4;
+  animation: streamFlow 0.75s linear infinite;
+}
+.phin-water-lvl {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  transform: scaleY(var(--phin-water, 0));
+}
+.phin-drop {
+  opacity: 0;
+}
+[data-method="phin"][data-phase="drip"] .phin-drop {
+  opacity: 1;
+}
+[data-method="phin"][data-playing="true"][data-phase="drip"] .phin-drop {
+  animation: phinDrop 1.05s cubic-bezier(.4,0,.8,.6) infinite;
+}
+[data-method="phin"][data-playing="true"][data-phase="drip"] .phin-drop.d2 {
+  animation-delay: 0.52s;
+}
+@keyframes phinDrop {
+  0% { transform: translateY(0) scale(0.7); opacity: 0; }
+  18% { transform: translateY(4px) scale(1); opacity: 1; }
+  85% { transform: translateY(48px) scale(0.95); opacity: 1; }
+  100% { transform: translateY(54px) scale(1.2); opacity: 0; }
+}
+.phin-glass-liq {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  transform: scaleY(var(--phin-cup, 0));
+}
+.phin-ice-milk {
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+[data-iced="true"] .phin-ice-milk {
+  opacity: 1;
+}
+
+/* ---- Moka Pot Physics Animations ---- */
+.moka-flame {
+  opacity: 0;
+  transform-origin: 130px 268px;
+  transition: opacity 0.25s;
+}
+[data-method="moka"][data-phase="heat"] .moka-flame,
+[data-method="moka"][data-phase="extract"] .moka-flame,
+[data-method="moka"][data-phase="honey"] .moka-flame {
+  opacity: 0.95;
+}
+[data-method="moka"][data-playing="true"][data-phase="heat"] .moka-flame,
+[data-method="moka"][data-playing="true"][data-phase="extract"] .moka-flame,
+[data-method="moka"][data-playing="true"][data-phase="honey"] .moka-flame {
+  animation: flameFlicker 0.55s ease-in-out infinite alternate;
+}
+@keyframes flameFlicker {
+  from { transform: scaleY(0.92) scaleX(0.97); }
+  to { transform: scaleY(1.08) scaleX(1.03); }
+}
+
+.moka-bubbles {
+  opacity: 0;
+}
+[data-method="moka"][data-phase="heat"] .moka-bubbles,
+[data-method="moka"][data-phase="extract"] .moka-bubbles {
+  opacity: 0.85;
+}
+[data-method="moka"][data-playing="true"][data-phase="heat"] .moka-bubbles circle,
+[data-method="moka"][data-playing="true"][data-phase="extract"] .moka-bubbles circle {
+  animation: co2Rise 0.95s ease-in infinite;
+}
+.moka-bubbles circle:nth-child(2) { animation-delay: 0.28s; }
+.moka-bubbles circle:nth-child(3) { animation-delay: 0.55s; }
+
+.moka-siphon {
+  opacity: 0;
+  transition: opacity 0.25s, stroke 0.35s;
+}
+[data-method="moka"][data-phase="extract"] .moka-siphon {
+  opacity: 0.95;
+  stroke: #5A3014;
+  stroke-dasharray: 6 4;
+  animation: streamFlow 0.55s linear infinite;
+}
+[data-method="moka"][data-phase="honey"] .moka-siphon {
+  opacity: 0.95;
+  stroke: #C88A4B;
+  stroke-dasharray: 6 4;
+  animation: streamFlow 0.45s linear infinite;
+}
+.moka-lid {
+  transform-origin: 174px 46px;
+  transition: transform 0.35s ease;
+}
+[data-method="moka"][data-phase="honey"] .moka-lid,
+[data-method="moka"][data-phase="cut"] .moka-lid {
+  transform: rotate(32deg);
+}
+.moka-boiler-liq {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  transform: scaleY(var(--moka-boiler, 1));
+}
+.moka-upper-liq {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  transform: scaleY(var(--moka-upper, 0));
+}
+
+/* ---- Recipe Blueprint Panel ---- */
+.brew-blueprint {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  box-shadow: 4px 5px 0 color-mix(in srgb, var(--kraft) 60%, transparent);
+  display: grid;
+  gap: 1rem;
+}
+
+.brew-specs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+}
+
+@media (min-width: 560px) {
+  .brew-specs {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.brew-spec-cell {
+  background: var(--surface-2);
+  padding: 0.55rem 0.65rem;
+}
+
+.brew-spec-cell small {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+.brew-spec-cell b {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--ink);
+}
+
+.brew-sliders {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.85rem;
+}
+
+.brew-slider-label {
+  display: grid;
+  gap: 0.3rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--muted);
+}
+
+.brew-slider-label b {
+  color: var(--ink);
+}
+
+.brew-slider-label input[type="range"] {
+  width: 100%;
+  accent-color: var(--accent);
+}
+
+.brew-iced-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.brew-steps {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.brew-step {
+  width: 100%;
+  text-align: left;
+  padding: 0.72rem 0.85rem;
+  border: 1px solid var(--line);
+  border-left: 3px solid transparent;
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.brew-step:hover {
+  border-color: var(--accent);
+}
+
+.brew-step.is-done {
+  opacity: 0.68;
+}
+
+.brew-step.is-current {
+  background: var(--surface);
+  border-color: var(--accent);
+  border-left-color: var(--accent);
+}
+
+.brew-step-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.brew-step-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.96rem;
+  color: var(--ink);
+}
+
+.brew-step-time {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--accent);
+}
+
+.brew-step-desc {
+  font-size: 0.88rem;
+  color: var(--muted);
+  margin-top: 0.22rem;
+  line-height: 1.45;
+}
+
+.brew-step.is-current .brew-step-desc {
+  color: var(--ink);
+}
+
+/* ============================ ACT V: NIGHT CAMP CLOSE ============================ */
+.roam-close {
+  padding-block: clamp(3.5rem, 8vw, 6rem);
+  text-align: center;
+}
+
+.roam-close .hand {
+  font-size: clamp(1.4rem, 3vw, 1.9rem);
+}
+
+footer {
+  border-top: 1px dashed var(--line);
+  padding-block: 2rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-contours,
+  .reel-track {
+    transform: none !important;
+  }
+  .reel-runway {
+    height: auto !important;
+  }
+  .reel-sticky {
+    position: static !important;
+    min-height: auto !important;
+  }
+  .reel-viewport {
+    overflow-x: auto;
+  }
+  .brew-svg * {
+    animation: none !important;
+  }
+}

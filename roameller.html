@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="vi" data-mode="roam">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cien — The Roameller · Cien không ở nhà</title>
+  <meta name="description" content="Cien — The Roameller. Nhật ký xê dịch, phượt xe máy, trekking, cắm trại, pha cà phê dã ngoại. Kênh Cien không ở nhà.">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='5' fill='%23F1E4CC'/><text x='7' y='22' font-size='16' fill='%23B4532A'>✦</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Newsreader:ital,opsz@0,6..72;0,400;0,500;1,400&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/roam.css">
+  <link rel="stylesheet" href="assets/css/transition.css">
+</head>
+<body>
+  <a class="skip" href="#main">Bỏ qua đến nội dung</a>
+
+  <header class="site-header">
+    <div class="container" style="display:flex;align-items:center;gap:1rem;min-height:62px">
+      <a class="brand" href="roameller.html">
+        <span class="brand-mark">✦</span>
+        <span><strong>Cien</strong> <span class="brand-sub" data-i18n="navRoam">The Roameller</span></span>
+      </a>
+      <nav class="nav" aria-label="Chính">
+        <a href="#diary" data-i18n="roamNavDiary">Nhật ký đường mòn</a>
+        <a href="#channel" data-i18n="roamNavChannel">Cien không ở nhà</a>
+        <a href="#coffee" data-i18n="roamNavCoffee">Xưởng cà phê</a>
+        <a href="index.html" data-mode-switch="dev" data-i18n="navDev">Về workspace</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn" id="terminal-open" type="button" aria-label="Mở terminal ẩn (Ctrl+K)" title="Terminal (Ctrl+K)">⌘K</button>
+        <button class="compass icon-btn" id="compass" data-switch-to="dev" type="button" aria-label="La bàn — về workspace" title="La bàn">
+          <svg viewBox="0 0 40 40" aria-hidden="true">
+            <circle class="compass-face" cx="20" cy="20" r="17"/>
+            <g id="compass-needle"><path d="M20 6 L24 20 L20 34 L16 20 Z" fill="#B4532A"/><circle cx="20" cy="20" r="2.4" fill="#2E261E"/></g>
+          </svg>
+        </button>
+        <button class="lang-toggle" id="lang-toggle" type="button" aria-label="Đổi ngôn ngữ">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main"></main>
+
+  <footer>
+    <div class="container" style="display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;align-items:center">
+      <span>© <span id="year"></span> Cien · <a href="index.html" data-mode-switch="dev" data-i18n="navDev">Về workspace</a></span>
+      <span data-i18n="navRoam">The Roameller</span>
+      <a href="https://www.tiktok.com/@cien.khong.o.nha" target="_blank" rel="noopener" data-i18n="socialChannel">Kênh Cien không ở nhà</a>
+    </div>
+  </footer>
+
+  <div class="clue-hud" id="clue-hud"></div>
+
+  <div class="terminal-overlay" id="terminal-overlay" role="dialog" aria-modal="true" aria-label="Terminal ẩn">
+    <div class="terminal">
+      <div class="term-bar"><span class="term-dot r"></span><span class="term-dot y"></span><span class="term-dot g"></span><span class="term-title">cien-shell</span></div>
+      <input class="terminal-input" id="terminal-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="gõ lệnh… `help`" aria-label="Lệnh">
+      <div class="terminal-out" id="terminal-out"></div>
+      <div class="terminal-hint">Enter chạy · ↑↓ lịch sử · Tab hoàn tất · Esc đóng · <b>roam</b>/<b>dev</b></div>
+    </div>
+  </div>
+
+  <noscript><p style="padding:2rem">Trang này cần JavaScript để hoạt động đầy đủ.</p></noscript>
+
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+  <script type="module" src="assets/js/app.js"></script>
+  <script type="module" src="assets/js/transition.js"></script>
+  <script type="module" src="assets/js/fx.js"></script>
+  <script type="module" src="assets/js/terminal.js"></script>
+</body>
+</html>

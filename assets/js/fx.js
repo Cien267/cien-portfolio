@@ -157,18 +157,21 @@ function updateRoamScroll() {
     }
   }
 
-  // Act III: Horizontal Filmstrip Rail scrub (desktop >= 900px)
+  // Act III: Horizontal Filmstrip Rail scrub (desktop & mobile when sticky)
   const runway = document.getElementById('reel-runway');
+  const sticky = runway?.querySelector('.reel-sticky');
   const viewport = document.getElementById('reel-viewport');
   const track = document.getElementById('reel-track');
-  if (runway && viewport && track) {
-    if (window.innerWidth >= 900 && !reduceMotion) {
+  if (runway && sticky && viewport && track) {
+    const stickyStyle = getComputedStyle(sticky);
+    if (stickyStyle.position === 'sticky' && !reduceMotion) {
       const rect = runway.getBoundingClientRect();
-      const totalRun = Math.max(1, runway.offsetHeight - window.innerHeight);
-      const p = Math.max(0, Math.min(1, -rect.top / totalRun));
+      const stickyTop = parseFloat(stickyStyle.top) || 0;
+      const totalRun = Math.max(1, runway.offsetHeight - sticky.offsetHeight);
+      const reelP = Math.max(0, Math.min(1, (stickyTop - rect.top) / totalRun));
       const maxShift = Math.max(0, track.scrollWidth - viewport.clientWidth);
-      journal.style.setProperty('--reel-x', (p * maxShift).toFixed(1));
-      journal.style.setProperty('--reel-p', p.toFixed(4));
+      journal.style.setProperty('--reel-x', (reelP * maxShift).toFixed(1));
+      journal.style.setProperty('--reel-p', reelP.toFixed(4));
     } else {
       journal.style.setProperty('--reel-x', '0');
       journal.style.setProperty('--reel-p', '0');

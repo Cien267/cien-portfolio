@@ -608,31 +608,28 @@
 /* ============================ ACT III: HORIZONTAL FILMSTRIP RAIL ============================ */
 .reel-act {
   border-bottom: 1px dashed var(--line);
-  padding-block: clamp(3rem, 6vw, 4.5rem);
+  padding-block: 0;
 }
 
-@media (min-width: 900px) {
-  .reel-act {
-    padding-block: 0;
-  }
-  .reel-runway {
-    height: 220vh;
-    position: relative;
-  }
-  .reel-sticky {
-    position: sticky;
-    top: 64px;
-    min-height: calc(100svh - 64px);
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    overflow: hidden;
-    padding-block: 2rem;
-  }
+.reel-runway {
+  height: 220svh;
+  position: relative;
+}
+
+.reel-sticky {
+  position: sticky;
+  top: 63px;
+  min-height: calc(100svh - 63px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+  padding-block: 2rem;
 }
 
 .reel-viewport {
   overflow: hidden;
+  padding-block: 4px 8px;
 }
 
 .reel-track {
@@ -643,10 +640,35 @@
 }
 
 @media (max-width: 899px) {
+  .reel-runway {
+    height: 210svh;
+  }
+  .reel-sticky {
+    padding-block: 1.25rem;
+  }
+  .reel-track {
+    gap: 1rem;
+  }
+  .reel-foot {
+    margin-top: 1rem;
+  }
+}
+
+@media (max-height: 520px) {
+  .reel-act {
+    padding-block: 2.5rem;
+  }
+  .reel-runway {
+    height: auto;
+  }
+  .reel-sticky {
+    position: static;
+    min-height: auto;
+    padding-block: 0;
+  }
   .reel-viewport {
     overflow-x: auto;
     scroll-snap-type: x mandatory;
-    padding-bottom: 0.75rem;
   }
   .reel-track {
     transform: none !important;

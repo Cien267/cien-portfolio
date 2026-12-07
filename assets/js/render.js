@@ -1,5 +1,5 @@
 // Render dynamic sections from content data.
-import { CHANNEL, PERSON, L, DEV, ROAM, SKILLS, EXPERIENCE, PROJECTS, INTERSECTION, TRAILS, EPISODES, COFFEE_LAB } from './content.js';
+import { CHANNEL, PERSON, L, DEV, ROAM, SKILLS, EXPERIENCE, PROJECTS, INTERSECTION, TRAILS, EPISODES, COFFEE_LAB, ELEVATION_MILESTONES } from './content.js';
 
 export const t = (obj, lang) => (obj && typeof obj === 'object' && !Array.isArray(obj)) ? (obj[lang] ?? obj.vi ?? obj.en ?? '') : (obj ?? '');
 export const s = (key, lang) => (L[lang] && L[lang][key]) ?? key;
@@ -537,11 +537,26 @@ export function renderRoam(root, lang) {
             ${lang === 'vi' ? 'người đứng sau kênh' : 'the one behind the channel'} <b>${esc(CHANNEL.name)}</b></p>
           <div class="scroll-cue"><span class="scroll-cue-line"></span><span>${esc(Lx.roamScrollHint)}</span></div>
         </div>
-        <aside class="alt-gauge" aria-label="${esc(Lx.roamAltitude)}">
-          <span class="alt-gauge-label">${esc(Lx.roamAltitude)}</span>
-          <div class="alt-gauge-num"><span id="roam-alt-num" style="margin-left:0;font-family:inherit;color:inherit">50</span><span>m</span></div>
-          <div class="alt-gauge-bar"><div class="alt-gauge-fill"></div></div>
-          <div class="alt-gauge-coords"><span>21.02°N · 105.83°E</span><span>3,143m MAX</span></div>
+        <aside class="alt-gauge is-peak-hit" id="alt-gauge" aria-label="${esc(Lx.roamAltitude)}">
+          <div class="alt-gauge-head">
+            <span class="alt-gauge-label"><i class="alt-beacon" aria-hidden="true"></i>${esc(Lx.roamAltitude)}</span>
+            <span class="alt-gauge-stage" id="alt-gauge-stage">${esc(t(ELEVATION_MILESTONES[0].name, lang))}</span>
+          </div>
+          <div class="alt-gauge-main">
+            <div class="alt-gauge-num"><span id="roam-alt-num" style="margin-left:0;font-family:inherit;color:inherit">3,143</span><span class="alt-unit">m</span></div>
+            <svg class="alt-profile" viewBox="0 0 120 34" aria-hidden="true">
+              <path class="alt-profile-area" d="M2 31 L24 27 L48 20 L70 15 L92 18 L118 4 L118 33 L2 33 Z"/>
+              <path class="alt-profile-line" d="M2 31 L24 27 L48 20 L70 15 L92 18 L118 4"/>
+              <circle class="alt-profile-dot" id="alt-profile-dot" cx="118" cy="4" r="3"/>
+            </svg>
+          </div>
+          <p class="alt-peak-note" id="alt-gauge-note">${esc(t(ELEVATION_MILESTONES[0].note, lang))}</p>
+          <div class="alt-gauge-bar">
+            <div class="alt-gauge-fill"></div>
+            <span class="alt-tick" style="left:31.8%"></span>
+            <span class="alt-tick" style="left:63.6%"></span>
+          </div>
+          <div class="alt-gauge-coords"><span>${esc(t(ELEVATION_MILESTONES[0].region, lang))}</span><span>3,143m → 0m</span></div>
         </aside>
       </div>
     </section>
@@ -693,7 +708,7 @@ export function renderRoam(root, lang) {
     </section>
 
     <!-- ACT V: NIGHT CAMP QUIET CLOSE -->
-    <section class="roam-close">
+    <section class="roam-close" id="night-camp">
       <div class="container">
         <p class="hand">${esc(r.footerNote)}</p>
         <div style="margin-top:1.25rem;display:flex;justify-content:center;gap:.8rem;flex-wrap:wrap">
@@ -702,6 +717,19 @@ export function renderRoam(root, lang) {
         </div>
       </div>
     </section>
+
+    <button type="button" class="alt-sticky-hud is-peak-hit" id="alt-sticky-hud" aria-hidden="true" tabindex="-1" title="${lang === 'vi' ? 'Về đầu trang' : 'Back to top'}">
+      <span class="alt-sticky-top">
+        <span class="alt-sticky-title"><i class="alt-beacon" aria-hidden="true"></i>${esc(Lx.roamAltitude)}</span>
+        <span class="alt-sticky-region" id="alt-sticky-region">${esc(t(ELEVATION_MILESTONES[0].region, lang))}</span>
+      </span>
+      <span class="alt-sticky-mid">
+        <span class="alt-sticky-val"><b id="alt-sticky-num">3,143</b><small>m</small></span>
+        <span class="alt-sticky-stage" id="alt-sticky-stage">${esc(t(ELEVATION_MILESTONES[0].name, lang))}</span>
+      </span>
+      <span class="alt-sticky-note" id="alt-sticky-note">${esc(t(ELEVATION_MILESTONES[0].note, lang))}</span>
+      <span class="alt-sticky-bar" aria-hidden="true"><span class="alt-sticky-fill" id="alt-sticky-fill"></span></span>
+    </button>
   </div>
   `;
 }

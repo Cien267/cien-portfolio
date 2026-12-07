@@ -662,3 +662,432 @@ export const COFFEE_LAB = [
     ]
   }
 ];
+
+// ---------- Elevation milestones (3,143m -> 0m) ----------
+export const ELEVATION_MILESTONES = [
+  {
+    elevation: 3143,
+    rank: 1,
+    kind: 'top15',
+    name: { vi: 'Fansipan', en: 'Fansipan' },
+    region: { vi: 'Sapa, Lào Cai', en: 'Sa Pa, Lao Cai' },
+    note: {
+      vi: 'Top #1 VN · Nóc nhà Đông Dương, rừng ôn đới & biển mây quanh năm.',
+      en: '#1 in Vietnam · Roof of Indochina, temperate forest & sea of clouds.'
+    }
+  },
+  {
+    elevation: 3083,
+    rank: 2,
+    kind: 'top15',
+    name: { vi: 'Pu Si Lung', en: 'Pu Si Lung' },
+    region: { vi: 'Lai Châu', en: 'Lai Chau' },
+    note: {
+      vi: 'Top #2 VN · Đỉnh biên giới dài và hoang sơ bậc nhất Việt Nam.',
+      en: '#2 in Vietnam · One of the longest, wildest borderland treks.'
+    }
+  },
+  {
+    elevation: 3049,
+    rank: 3,
+    kind: 'top15',
+    name: { vi: 'Pu Ta Leng', en: 'Pu Ta Leng' },
+    region: { vi: 'Lai Châu', en: 'Lai Chau' },
+    note: {
+      vi: 'Top #3 VN · Rừng cổ thụ rêu phong & thảm hoa đỗ quyên tháng 3.',
+      en: '#3 in Vietnam · Mossy old-growth forest & March rhododendrons.'
+    }
+  },
+  {
+    elevation: 3046,
+    rank: 4,
+    kind: 'top15',
+    name: { vi: 'Ky Quan San', en: 'Ky Quan San' },
+    region: { vi: 'Lào Cai / Lai Châu', en: 'Lao Cai / Lai Chau' },
+    note: {
+      vi: 'Top #4 VN · Bạch Mộc Lương Tử — sống núi Muối & thánh địa săn mây.',
+      en: '#4 in Vietnam · Bach Moc Luong Tu ridge & legendary cloud-hunting.'
+    }
+  },
+  {
+    elevation: 3012,
+    rank: 5,
+    kind: 'top15',
+    name: { vi: 'Khang Su Văn', en: 'Khang Su Van' },
+    region: { vi: 'Lai Châu', en: 'Lai Chau' },
+    note: {
+      vi: 'Top #5 VN · Tuyến biên giới rậm rạp, nguyên bản ít dấu chân người.',
+      en: '#5 in Vietnam · Untouched border ridge deep in thick forest.'
+    }
+  },
+  {
+    elevation: 2996,
+    rank: 6,
+    kind: 'top15',
+    name: { vi: 'Tả Liên Sơn', en: 'Ta Lien Son' },
+    region: { vi: 'Lai Châu', en: 'Lai Chau' },
+    note: {
+      vi: 'Top #6 VN · “Khu rừng cổ tích” với lá phong đỏ & thảm rêu xanh.',
+      en: '#6 in Vietnam · Fairytale forest of autumn maples & deep moss.'
+    }
+  },
+  {
+    elevation: 2979,
+    rank: 7,
+    kind: 'top15',
+    name: { vi: 'Tà Chì Nhù', en: 'Ta Chi Nhu' },
+    region: { vi: 'Yên Bái', en: 'Yen Bai' },
+    note: {
+      vi: 'Top #7 VN · Sống khủng long gió lộng & mùa hoa Chi Pâu tím.',
+      en: '#7 in Vietnam · Windswept dinosaur ridge & purple Chi Pau blooms.'
+    }
+  },
+  {
+    elevation: 2967,
+    rank: 8,
+    kind: 'top15',
+    name: { vi: 'Pờ Ma Lung', en: 'Po Ma Lung' },
+    region: { vi: 'Lai Châu', en: 'Lai Chau' },
+    note: {
+      vi: 'Top #8 VN · Suối lớn, thác Ông Chúa & rừng già vùng biên.',
+      en: '#8 in Vietnam · Wild streams, Ong Chua waterfall & deep border jungle.'
+    }
+  },
+  {
+    elevation: 2965,
+    rank: 9,
+    kind: 'top15',
+    name: { vi: 'Nhìu Cồ San', en: 'Nhiu Co San' },
+    region: { vi: 'Lào Cai', en: 'Lao Cai' },
+    note: {
+      vi: 'Top #9 VN · Thác Ong Chúa hùng vĩ & biển mây Bát Xát.',
+      en: '#9 in Vietnam · Thac Ong Chua falls & Bat Xat cloud seas.'
+    }
+  },
+  {
+    elevation: 2918,
+    rank: 10,
+    kind: 'top15',
+    name: { vi: 'Chung Nhía Vũ', en: 'Chung Nhia Vu' },
+    region: { vi: 'Lai Châu', en: 'Lai Chau' },
+    note: {
+      vi: 'Top #10 VN · Đỉnh cao hoang sơ giữa đại ngàn Hoàng Liên Sơn.',
+      en: '#10 in Vietnam · Quiet, rugged summit in the Hoang Lien range.'
+    }
+  },
+  {
+    elevation: 2913,
+    rank: 11,
+    kind: 'top15',
+    name: { vi: 'Lùng Cúng', en: 'Lung Cung' },
+    region: { vi: 'Yên Bái', en: 'Yen Bai' },
+    note: {
+      vi: 'Top #11 VN · Thảo nguyên Mù Cang Chải, rừng nguyên sinh & mây 360°.',
+      en: '#11 in Vietnam · Mu Cang Chai meadows & 360-degree cloud views.'
+    }
+  },
+  {
+    elevation: 2881,
+    rank: 12,
+    kind: 'top15',
+    name: { vi: 'Nam Kang Ho Tao', en: 'Nam Kang Ho Tao' },
+    region: { vi: 'Lai Châu', en: 'Lai Chau' },
+    note: {
+      vi: 'Top #12 VN · Địa hình đá tảng dốc đứng, một trong những đỉnh hiểm trở nhất.',
+      en: '#12 in Vietnam · Steep boulder scrambles — one of the toughest climbs.'
+    }
+  },
+  {
+    elevation: 2865,
+    rank: 13,
+    kind: 'top15',
+    name: { vi: 'Tà Xùa (Phu Sa Phìn)', en: 'Ta Xua (Phu Sa Phin)' },
+    region: { vi: 'Sơn La', en: 'Son La' },
+    note: {
+      vi: 'Top #13 VN · Sống lưng khủng long & rừng rêu cổ thụ ma mị.',
+      en: '#13 in Vietnam · Iconic dinosaur spine & misty mossy woods.'
+    }
+  },
+  {
+    elevation: 2862,
+    rank: 14,
+    kind: 'top15',
+    name: { vi: 'Lảo Thẩn', en: 'Lao Than' },
+    region: { vi: 'Lào Cai', en: 'Lao Cai' },
+    note: {
+      vi: 'Top #14 VN · Nóc nhà Y Tý, thiên đường săn mây dịu nhẹ cho người mới.',
+      en: '#14 in Vietnam · Roof of Y Ty — gentle ridge & classic sunrise clouds.'
+    }
+  },
+  {
+    elevation: 2858,
+    rank: 15,
+    kind: 'top15',
+    name: { vi: 'Ngũ Chỉ Sơn', en: 'Ngu Chi Son' },
+    region: { vi: 'Lào Cai / Lai Châu', en: 'Lao Cai / Lai Chau' },
+    note: {
+      vi: 'Top #15 VN · Năm ngón tay đá chọc trời, đệ nhất hùng sơn Tây Bắc.',
+      en: '#15 in Vietnam · Five stone fingers piercing the Northwest sky.'
+    }
+  },
+  {
+    elevation: 2720,
+    kind: 'peak',
+    name: { vi: 'Phu Xai Lai Leng', en: 'Phu Xai Lai Leng' },
+    region: { vi: 'Nghệ An', en: 'Nghe An' },
+    note: {
+      vi: 'Nóc nhà dãy Bắc Trường Sơn trên tuyến biên giới Việt – Lào.',
+      en: 'Highest summit of the Northern Truong Son range.'
+    }
+  },
+  {
+    elevation: 2598,
+    kind: 'peak',
+    name: { vi: 'Đỉnh Ngọc Linh', en: 'Ngoc Linh Peak' },
+    region: { vi: 'Kon Tum / Quảng Nam', en: 'Kon Tum / Quang Nam' },
+    note: {
+      vi: 'Nóc nhà miền Nam Trung Bộ & Tây Nguyên, thủ phủ sâm quý.',
+      en: 'Roof of the Central Highlands & home to wild Ngoc Linh ginseng.'
+    }
+  },
+  {
+    elevation: 2442,
+    kind: 'peak',
+    name: { vi: 'Chư Yang Sin', en: 'Chu Yang Sin' },
+    region: { vi: 'Đắk Lắk', en: 'Dak Lak' },
+    note: {
+      vi: 'Đỉnh cao đại ngàn Tây Nguyên với rừng thông lá dẹt cổ thụ.',
+      en: 'Towering Central Highlands peak of ancient flat-leaf pines.'
+    }
+  },
+  {
+    elevation: 2428,
+    kind: 'peak',
+    name: { vi: 'Tây Côn Lĩnh', en: 'Tay Con Linh' },
+    region: { vi: 'Hà Giang', en: 'Ha Giang' },
+    note: {
+      vi: 'Nóc nhà Đông Bắc giữa rừng chè Shan tuyết trăm tuổi.',
+      en: 'Roof of the Northeast amid centuries-old Shan Tuyet tea forests.'
+    }
+  },
+  {
+    elevation: 2402,
+    kind: 'peak',
+    name: { vi: 'Chiêu Lầu Thi', en: 'Chieu Lau Thi' },
+    region: { vi: 'Hà Giang', en: 'Ha Giang' },
+    note: {
+      vi: '“Chín tầng thang” săn mây bình minh trên triền Tây Côn Lĩnh.',
+      en: '“Nine-tier steps” sunrise cloud perch on Tay Con Linh flank.'
+    }
+  },
+  {
+    elevation: 2287,
+    kind: 'peak',
+    name: { vi: 'Đỉnh Bidoup', en: 'Bidoup Peak' },
+    region: { vi: 'Lâm Đồng', en: 'Lam Dong' },
+    note: {
+      vi: 'Đỉnh cao nhất VQG Bidoup – Núi Bà, rừng rêu & thông Đà Lạt.',
+      en: 'Highest peak of Bidoup – Nui Ba National Park above Da Lat.'
+    }
+  },
+  {
+    elevation: 2167,
+    kind: 'peak',
+    name: { vi: 'Đỉnh Lang Biang', en: 'Lang Biang Peak' },
+    region: { vi: 'Lâm Đồng', en: 'Lam Dong' },
+    note: {
+      vi: 'Đỉnh Núi Bà huyền thoại nhìn xuống thành phố sương Đà Lạt.',
+      en: 'Iconic Lam Vien summit overlooking misty Da Lat.'
+    }
+  },
+  {
+    elevation: 1931,
+    kind: 'peak',
+    name: { vi: 'Đỉnh Phia Oắc', en: 'Phia Oac Peak' },
+    region: { vi: 'Cao Bằng', en: 'Cao Bang' },
+    note: {
+      vi: 'Điểm săn băng giá mùa đông giữa Công viên địa chất Non Nước.',
+      en: 'Winter frost viewpoint inside Non Nuoc Cao Bang Geopark.'
+    }
+  },
+  {
+    elevation: 1700,
+    kind: 'peak',
+    name: { vi: 'Đỉnh Pù Luông', en: 'Pu Luong Peak' },
+    region: { vi: 'Thanh Hóa', en: 'Thanh Hoa' },
+    note: {
+      vi: 'Nóc nhà khu bảo tồn Pù Luông, ruộng bậc thang & bản làng Thái.',
+      en: 'Summit above Pu Luong Nature Reserve’s terraced valleys.'
+    }
+  },
+  {
+    elevation: 1592,
+    kind: 'peak',
+    name: { vi: 'Tam Đảo 3 đỉnh', en: 'Tam Dao 3 Peaks' },
+    region: { vi: 'Vĩnh Phúc', en: 'Vinh Phuc' },
+    note: {
+      vi: 'Chinh phục 3 đỉnh rậm rạp sương mù, cắm trại pha cà phê sáng.',
+      en: 'Classic 3-peak ridge traverse in mist with morning camp coffee.'
+    }
+  },
+  {
+    elevation: 1541,
+    kind: 'peak',
+    name: { vi: 'Đỉnh Mẫu Sơn', en: 'Mau Son Peak' },
+    region: { vi: 'Lạng Sơn', en: 'Lang Son' },
+    note: {
+      vi: 'Đỉnh Phia Pò gió lộng của xứ Lạng, mùa đông phủ sương băng.',
+      en: 'Windswept Phia Po summit overlooking Lang Son borderlands.'
+    }
+  },
+  {
+    elevation: 1450,
+    kind: 'peak',
+    name: { vi: 'Đỉnh Bạch Mã', en: 'Bach Ma Peak' },
+    region: { vi: 'Thừa Thiên Huế', en: 'Thua Thien Hue' },
+    note: {
+      vi: 'Vọng Hải Đài nhìn ra đầm Cầu Hai, Ngũ Hồ và vịnh Lăng Cô.',
+      en: 'Vong Hai Dai lookout over Cau Hai lagoon and Lang Co bay.'
+    }
+  },
+  {
+    elevation: 1429,
+    kind: 'peak',
+    name: { vi: 'Cao Xiêm · Bình Liêu', en: 'Cao Xiem · Binh Lieu' },
+    region: { vi: 'Quảng Ninh', en: 'Quang Ninh' },
+    note: {
+      vi: 'Nóc nhà Quảng Ninh — cột mốc biên giới & đồi cỏ lau trắng.',
+      en: 'Roof of Quang Ninh — border trail & autumn silver-grass ridges.'
+    }
+  },
+  {
+    elevation: 1296,
+    kind: 'peak',
+    name: { vi: 'Đỉnh Vua · Ba Vì', en: 'King Peak · Ba Vi' },
+    region: { vi: 'Hà Nội', en: 'Ha Noi' },
+    note: {
+      vi: 'Đỉnh cao nhất dãy Ba Vì với đền Thượng giữa rừng già mù sương.',
+      en: 'Highest peak of Ba Vi range crowned by Thuong Temple.'
+    }
+  },
+  {
+    elevation: 1068,
+    kind: 'peak',
+    name: { vi: 'Yên Tử · Chùa Đồng', en: 'Yen Tu · Dong Pagoda' },
+    region: { vi: 'Quảng Ninh', en: 'Quang Ninh' },
+    note: {
+      vi: 'Đất tổ Trúc Lâm — cung bậc đá cổ xuyên rừng trúc & mây trắng.',
+      en: 'Cradle of Truc Lam Zen — stone steps through bamboo & clouds.'
+    }
+  },
+  {
+    elevation: 986,
+    kind: 'peak',
+    name: { vi: 'Núi Bà Đen', en: 'Ba Den Mountain' },
+    region: { vi: 'Tây Ninh', en: 'Tay Ninh' },
+    note: {
+      vi: 'Nóc nhà Nam Bộ — cung cột điện & Ma Thiên Lãnh thử sức bền.',
+      en: 'Roof of Southern Vietnam — classic endurance climb.'
+    }
+  },
+  {
+    elevation: 837,
+    kind: 'peak',
+    name: { vi: 'Núi Chứa Chan', en: 'Chua Chan Mountain' },
+    region: { vi: 'Đồng Nai', en: 'Dong Nai' },
+    note: {
+      vi: 'Đệ nhị thiên sơn Nam Bộ, điểm cắm trại ngắm sao cuối tuần.',
+      en: 'Second highest peak in the South, loved for overnight stargazing.'
+    }
+  },
+  {
+    elevation: 644,
+    kind: 'peak',
+    name: { vi: 'Am Ngọa Vân · Tây Yên Tử', en: 'Ngoa Van · West Yen Tu' },
+    region: { vi: 'Quảng Ninh', en: 'Quang Ninh' },
+    note: {
+      vi: 'Am cổ tĩnh lặng trên sườn Đông Triều, cung trekking bình yên.',
+      en: 'Serene mountain hermitage along the West Yen Tu forest trail.'
+    }
+  },
+  {
+    elevation: 600,
+    kind: 'peak',
+    name: { vi: 'Cao nguyên Đồng Cao', en: 'Dong Cao Plateau' },
+    region: { vi: 'Bắc Giang', en: 'Bac Giang' },
+    note: {
+      vi: 'Thảo nguyên xanh lộng gió, điểm hạ trại qua đêm ngắm dải ngân hà.',
+      en: 'Breezy grassland plateau for weekend tent camps.'
+    }
+  },
+  {
+    elevation: 462,
+    kind: 'peak',
+    name: { vi: 'Đỉnh Hàm Lợn', en: 'Ham Lon Peak' },
+    region: { vi: 'Sóc Sơn, Hà Nội', en: 'Soc Son, Ha Noi' },
+    note: {
+      vi: '“Nóc nhà Thủ đô” — cung trekking mở màn quen thuộc cuối tuần.',
+      en: '“Roof of the Capital” — classic Ha Noi weekend trail warm-up.'
+    }
+  },
+  {
+    elevation: 270,
+    kind: 'peak',
+    name: { vi: 'Đà Giang · Hồ Hòa Bình', en: 'Da Giang · Hoa Binh' },
+    region: { vi: 'Hòa Bình', en: 'Hoa Binh' },
+    note: {
+      vi: 'Cung trekking ven lòng hồ Sông Đà, hang Địa Long & bản Mường.',
+      en: 'Lakeside trail overlooking the Da River reservoir & Muong villages.'
+    }
+  },
+  {
+    elevation: 238,
+    kind: 'landmark',
+    name: { vi: 'Côn Sơn · Bàn Cờ Tiên', en: 'Con Son · Fairy Chessboard' },
+    region: { vi: 'Chí Linh, Hải Dương', en: 'Chi Linh, Hai Duong' },
+    note: {
+      vi: 'Đỉnh Ngũ Nhạc giữa rừng thông Chí Linh — miền ký ức Hải Dương.',
+      en: 'Ngu Nhac pine ridge in Chi Linh — familiar hills of Hai Duong.'
+    }
+  },
+  {
+    elevation: 100,
+    kind: 'peak',
+    name: { vi: 'Núi Trầm', en: 'Tram Mountain' },
+    region: { vi: 'Chương Mỹ, Hà Nội', en: 'Chuong My, Ha Noi' },
+    note: {
+      vi: 'Quần thể núi đá vôi thấp & thung lũng dã ngoại gần nội đô.',
+      en: 'Low limestone crags & quiet picnic valley just outside Ha Noi.'
+    }
+  },
+  {
+    elevation: 12,
+    kind: 'landmark',
+    name: { vi: 'Hà Nội', en: 'Ha Noi' },
+    region: { vi: 'Đồng bằng sông Hồng', en: 'Red River Delta' },
+    note: {
+      vi: 'Nơi gõ code mỗi ngày và soạn ba lô trước mỗi chuyến đi mới.',
+      en: 'Daily coding base where the backpack is packed every night.'
+    }
+  },
+  {
+    elevation: 4,
+    kind: 'landmark',
+    name: { vi: 'Hải Dương', en: 'Hai Duong' },
+    region: { vi: 'Đồng bằng châu thổ', en: 'Delta Homeland' },
+    note: {
+      vi: 'Miền đất phù sa quê nhà — điểm tựa bình yên trước biển lớn.',
+      en: 'Home delta plains — calm roots before reaching the open sea.'
+    }
+  },
+  {
+    elevation: 0,
+    kind: 'landmark',
+    name: { vi: 'Mực nước biển', en: 'Sea Level' },
+    region: { vi: 'Biển Đông', en: 'East Sea' },
+    note: {
+      vi: 'Điểm dừng cuối hành trình — lắng nghe tiếng sóng và thu trại.',
+      en: 'Journey’s coastal finish — waves by the camp.'
+    }
+  }
+];

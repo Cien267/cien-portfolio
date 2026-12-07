@@ -1,5 +1,5 @@
 ﻿// fx.js — compass, clues, scroll-craft journal, 1:1 coffee lab, dev dossier interactions.
-import { PERSON, EXPERIENCE, PROJECTS, SKILLS, L, TRAILS, COFFEE_LAB } from './content.js';
+import { PERSON, EXPERIENCE, PROJECTS, SKILLS, L, TRAILS, COFFEE_LAB, ELEVATION_MILESTONES } from './content.js';
 import { brewSvgFor, formatSec, trailAtlasSvg } from './render.js';
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -117,6 +117,93 @@ function selectTrail(idx, fromClick = false) {
   });
 }
 
+const MAX_ALTITUDE = ELEVATION_MILESTONES[0]?.elevation || 3143;
+
+function resolveElevationMilestone(meters) {
+  let bestIdx = 0;
+  let bestDiff = Infinity;
+  for (let i = 0; i < ELEVATION_MILESTONES.length; i++) {
+    const diff = Math.abs(ELEVATION_MILESTONES[i].elevation - meters);
+    if (diff < bestDiff) {
+      bestDiff = diff;
+      bestIdx = i;
+    }
+  }
+  const best = ELEVATION_MILESTONES[bestIdx];
+  const upGap = bestIdx > 0 ? Math.floor((ELEVATION_MILESTONES[bestIdx - 1].elevation - best.elevation) / 2) : 60;
+  const downGap = bestIdx < ELEVATION_MILESTONES.length - 1 ? Math.floor((best.elevation - ELEVATION_MILESTONES[bestIdx + 1].elevation) / 2) : 60;
+  const tol = meters >= best.elevation ? Math.min(35, upGap) : Math.min(35, downGap);
+  if (bestDiff <= tol) {
+    return { matched: best, next: null };
+  }
+  const next = ELEVATION_MILESTONES.find(m => m.elevation < meters) || ELEVATION_MILESTONES[ELEVATION_MILESTONES.length - 1];
+  return { matched: null, next };
+}
+
+function updateAltitudeReadout(journal, scrollP) {
+  const lang = window.Cien?.lang || 'vi';
+  const altNum = document.getElementById('roam-alt-num');
+  const altStage = document.getElementById('alt-gauge-stage');
+  const altNote = document.getElementById('alt-gauge-note');
+  const altDot = document.getElementById('alt-profile-dot');
+  const altGauge = document.getElementById('alt-gauge');
+  const altCoords = altGauge?.querySelector('.alt-gauge-coords span');
+  const stickyHud = document.getElementById('alt-sticky-hud');
+  const stickyNum = document.getElementById('alt-sticky-num');
+  const stickyStage = document.getElementById('alt-sticky-stage');
+  const stickyRegion = document.getElementById('alt-sticky-region');
+  const stickyNote = document.getElementById('alt-sticky-note');
+
+  const meters = Math.round(MAX_ALTITUDE * (1 - scrollP));
+  const ratio = Math.max(0, Math.min(1, meters / MAX_ALTITUDE));
+  journal.style.setProperty('--alt-p', ratio.toFixed(4));
+
+  const { matched, next } = resolveElevationMilestone(meters);
+  const isHit = Boolean(matched);
+  const stage = matched
+    ? (matched.name[lang] || matched.name.vi)
+    : (lang === 'vi' ? 'Đang hạ độ cao' : 'Descending');
+  const region = matched
+    ? (matched.region[lang] || matched.region.vi)
+    : `${next.elevation.toLocaleString('en-US')}m`;
+  const note = matched
+    ? (matched.note[lang] || matched.note.vi)
+    : (lang === 'vi'
+        ? `Kế tiếp: ${next.name.vi} (${next.elevation.toLocaleString('en-US')} m)`
+        : `Next: ${next.name.en} (${next.elevation.toLocaleString('en-US')} m)`);
+
+  const formatted = meters.toLocaleString('en-US');
+  if (altNum) altNum.textContent = formatted;
+  if (altStage) altStage.textContent = stage;
+  if (altNote) altNote.textContent = note;
+  if (altCoords) altCoords.textContent = region;
+  if (altGauge) altGauge.classList.toggle('is-peak-hit', isHit);
+
+  if (stickyNum) stickyNum.textContent = formatted;
+  if (stickyStage) stickyStage.textContent = stage;
+  if (stickyRegion) stickyRegion.textContent = region;
+  if (stickyNote) stickyNote.textContent = note;
+  if (stickyHud) stickyHud.classList.toggle('is-peak-hit', isHit);
+
+  if (altDot) {
+    const pts = [[2, 31], [24, 27], [48, 20], [70, 15], [92, 18], [118, 4]];
+    const seg = Math.min(pts.length - 2, Math.floor(ratio * (pts.length - 1)));
+    const localT = ratio * (pts.length - 1) - seg;
+    const [x1, y1] = pts[seg];
+    const [x2, y2] = pts[seg + 1];
+    altDot.setAttribute('cx', (x1 + (x2 - x1) * localT).toFixed(1));
+    altDot.setAttribute('cy', (y1 + (y2 - y1) * localT).toFixed(1));
+  }
+
+  if (stickyHud && altGauge) {
+    const topEdge = document.querySelector('.site-header')?.getBoundingClientRect().bottom || 0;
+    const show = Math.floor(altGauge.getBoundingClientRect().top) <= Math.ceil(topEdge);
+    stickyHud.classList.toggle('is-visible', show);
+    stickyHud.setAttribute('aria-hidden', show ? 'false' : 'true');
+    stickyHud.tabIndex = show ? 0 : -1;
+  }
+}
+
 function updateRoamScroll() {
   roamRafPending = false;
   const journal = document.getElementById('roam-journal');
@@ -127,14 +214,12 @@ function updateRoamScroll() {
   const scrollP = Math.max(0, Math.min(1, window.scrollY / maxScroll));
   journal.style.setProperty('--scroll-p', scrollP.toFixed(4));
 
-  // Act I: Hero parallax & elevation odometer
+  // Act I: Hero parallax
   const hero = document.getElementById('top');
   if (hero) {
     const heroH = Math.max(240, hero.offsetHeight);
     const heroP = Math.max(0, Math.min(1, window.scrollY / heroH));
     journal.style.setProperty('--hero-p', reduceMotion ? '0' : heroP.toFixed(4));
-    const altEl = document.getElementById('roam-alt-num');
-    if (altEl) altEl.textContent = String(Math.round(50 + heroP * 3093));
   }
 
   // Act II: Pinned Trail Atlas chapter tracking
@@ -177,6 +262,8 @@ function updateRoamScroll() {
       journal.style.setProperty('--reel-p', '0');
     }
   }
+
+  updateAltitudeReadout(journal, scrollP);
 }
 
 function scheduleRoamScroll() {
@@ -195,6 +282,10 @@ function setupRoamScrollCraft() {
       const ch = e.target.closest('.trail-chapter');
       if (ch) {
         selectTrail(Number(ch.dataset.trailIdx), true);
+        scheduleRoamScroll();
+      }
+      if (e.target.closest('#alt-sticky-hud')) {
+        window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
       }
     });
   }

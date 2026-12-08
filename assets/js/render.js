@@ -1,110 +1,156 @@
 // Render dynamic sections from content data.
-import { CHANNEL, PERSON, L, DEV, ROAM, SKILLS, EXPERIENCE, PROJECTS, INTERSECTION, TRAILS, EPISODES, COFFEE_LAB, ELEVATION_MILESTONES } from './content.js';
+import {
+  CHANNEL,
+  PERSON,
+  L,
+  DEV,
+  ROAM,
+  SKILLS,
+  EXPERIENCE,
+  PROJECTS,
+  INTERSECTION,
+  TRAILS,
+  EPISODES,
+  COFFEE_LAB,
+  ELEVATION_MILESTONES,
+} from "./content.js"
 
-export const t = (obj, lang) => (obj && typeof obj === 'object' && !Array.isArray(obj)) ? (obj[lang] ?? obj.vi ?? obj.en ?? '') : (obj ?? '');
-export const s = (key, lang) => (L[lang] && L[lang][key]) ?? key;
-const esc = (str) => String(str ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+export const t = (obj, lang) =>
+  obj && typeof obj === "object" && !Array.isArray(obj)
+    ? (obj[lang] ?? obj.vi ?? obj.en ?? "")
+    : (obj ?? "")
+export const s = (key, lang) => (L[lang] && L[lang][key]) ?? key
+const esc = (str) =>
+  String(str ?? "").replace(
+    /[&<>"]/g,
+    (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c],
+  )
+const renderVideoLink = (channelUrl, videoId) =>
+  `${channelUrl}/video/${videoId}`
 
 function clue(text, label) {
-  return `<button class="clue" type="button" data-clue aria-label="clue">${label ?? '?'}<span class="tip">${esc(text)}</span></button>`;
+  return `<button class="clue" type="button" data-clue aria-label="clue">${label ?? "?"}<span class="tip">${esc(text)}</span></button>`
 }
 
-function ph(label, cls = '') {
-  return `<div class="ph ${cls}" data-label="${esc(label)}" role="img" aria-label="${esc(label)}"></div>`;
+function ph(label, cls = "") {
+  return `<div class="ph ${cls}" data-label="${esc(label)}" role="img" aria-label="${esc(label)}"></div>`
 }
 
-function media(img, label, cls = '') {
-  if (img) return `<img src="${esc(img)}" alt="${esc(label)}" loading="lazy" class="${cls}" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'ph ${cls}',dataset:{label:'${esc(label)}'}}))">`;
-  return ph(label, cls);
+function media(img, label, cls = "") {
+  if (img)
+    return `<img src="${esc(img)}" alt="${esc(label)}" loading="lazy" class="${cls}" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'ph ${cls}',dataset:{label:'${esc(label)}'}}))">`
+  return ph(label, cls)
 }
 
 // =====================================================================
 // DEVELOPER (Light Technical Dossier)
 // =====================================================================
 const ROLE_PRESETS = [
-  { id: 'all', query: '', label: { vi: 'Tất cả', en: 'All' } },
-  { id: 'fullstack', query: 'React .NET', label: { vi: 'React + .NET', en: 'React + .NET' } },
-  { id: 'vue', query: 'Vue', label: { vi: 'Vue Scale / Micro-FE', en: 'Vue Scale / Micro-FE' } },
-  { id: 'offline', query: 'Three.js IndexedDB', label: { vi: '3D & Offline PWA', en: '3D & Offline PWA' } },
-  { id: 'solo', query: 'Supabase Node.js IndexedDB', label: { vi: 'Product 0→1', en: 'Product 0→1' } }
-];
+  { id: "all", query: "", label: { vi: "Tất cả", en: "All" } },
+  {
+    id: "fullstack",
+    query: "React .NET",
+    label: { vi: "React + .NET", en: "React + .NET" },
+  },
+  {
+    id: "vue",
+    query: "Vue",
+    label: { vi: "Vue Scale / Micro-FE", en: "Vue Scale / Micro-FE" },
+  },
+  {
+    id: "offline",
+    query: "Three.js IndexedDB",
+    label: { vi: "3D & Offline PWA", en: "3D & Offline PWA" },
+  },
+  {
+    id: "solo",
+    query: "Supabase Node.js IndexedDB",
+    label: { vi: "Product 0→1", en: "Product 0→1" },
+  },
+]
 
 function projectArchNodes(project) {
   const map = {
-    'Zamm — Mortgage Platform': [
-      ['React UI', 'Charts + Export'],
-      ['C# / .NET', 'REST API + Audit'],
-      ['SQL Server', 'Loan Book Data']
+    "Zamm — Mortgage Platform": [
+      ["React UI", "Charts + Export"],
+      ["C# / .NET", "REST API + Audit"],
+      ["SQL Server", "Loan Book Data"],
     ],
-    'KShip · Checking Price & Creating Orders Widget': [
-      ['Host Apps', 'Multi-carrier'],
-      ['Vue 3 + Pinia', 'Micro-FE (-90% build)'],
-      ['IndexedDB', 'Client Cache']
+    "KShip · Checking Price & Creating Orders Widget": [
+      ["Host Apps", "Multi-carrier"],
+      ["Vue 3 + Pinia", "Micro-FE (-90% build)"],
+      ["IndexedDB", "Client Cache"],
     ],
-    'KShip · Order & Cashflow Management': [
-      ['Vue 2/3 UI', 'BootstrapVue'],
-      ['Order Engine', 'COD & Settlement'],
-      ['Chart.js', 'Analytics']
+    "KShip · Order & Cashflow Management": [
+      ["Vue 2/3 UI", "BootstrapVue"],
+      ["Order Engine", "COD & Settlement"],
+      ["Chart.js", "Analytics"],
     ],
-    'Vegu': [
-      ['Fabric.js', '2D SVG Editor'],
-      ['Three.js', '2D ↔ 3D Sync'],
-      ['three-bvh-csg', 'Emboss / Cut CSG']
+    Vegu: [
+      ["Fabric.js", "2D SVG Editor"],
+      ["Three.js", "2D ↔ 3D Sync"],
+      ["three-bvh-csg", "Emboss / Cut CSG"],
     ],
-    'Cienergy': [
-      ['Mobile UI', 'HTML / Tailwind / JS'],
-      ['CF Workers', 'Edge Serverless'],
-      ['Supabase + Bot', 'DB & Telegram']
+    Cienergy: [
+      ["Mobile UI", "HTML / Tailwind / JS"],
+      ["CF Workers", "Edge Serverless"],
+      ["Supabase + Bot", "DB & Telegram"],
     ],
-    'Só Trọ': [
-      ['Astro + Vue', 'PrimeVue UI'],
-      ['Node.js', 'Billing & Alerts'],
-      ['MySQL', 'Contracts & Rooms']
+    "Só Trọ": [
+      ["Astro + Vue", "PrimeVue UI"],
+      ["Node.js", "Billing & Alerts"],
+      ["MySQL", "Contracts & Rooms"],
     ],
-    'Forge · Personal Fitness OS': [
-      ['React + Shadcn', 'Workout & Timer'],
-      ['Recharts', '1RM & Volume'],
-      ['Dexie + IDB', 'Offline-first']
-    ]
-  };
-  if (map[project.name]) return map[project.name];
-  const st = project.stack || [];
+    "Forge · Personal Fitness OS": [
+      ["React + Shadcn", "Workout & Timer"],
+      ["Recharts", "1RM & Volume"],
+      ["Dexie + IDB", "Offline-first"],
+    ],
+  }
+  if (map[project.name]) return map[project.name]
+  const st = project.stack || []
   return [
-    [st[0] || 'Client', 'Interface'],
-    [st[1] || 'Core', 'Application'],
-    [st[2] || 'Data', 'Storage']
-  ];
+    [st[0] || "Client", "Interface"],
+    [st[1] || "Core", "Application"],
+    [st[2] || "Data", "Storage"],
+  ]
 }
 
 function renderArchSvg(project, lang) {
-  const nodes = projectArchNodes(project);
-  const Lx = L[lang];
-  const w = 360, h = 84;
-  const xs = [8, 130, 252];
-  const bw = 100, bh = 50, y = 17;
-  const boxes = nodes.map(([title, sub], idx) => {
-    const x = xs[idx];
-    const isCore = idx === 1 ? ' is-core' : '';
-    const arrow = idx < nodes.length - 1
-      ? `<line class="arch-edge" x1="${x + bw}" y1="${y + bh / 2}" x2="${xs[idx + 1] - 4}" y2="${y + bh / 2}"/><polygon points="${xs[idx + 1] - 5},${y + bh / 2 - 3} ${xs[idx + 1]},${y + bh / 2} ${xs[idx + 1] - 5},${y + bh / 2 + 3}" fill="var(--accent)"/>`
-      : '';
-    return `
+  const nodes = projectArchNodes(project)
+  const Lx = L[lang]
+  const w = 360,
+    h = 84
+  const xs = [8, 130, 252]
+  const bw = 100,
+    bh = 50,
+    y = 17
+  const boxes = nodes
+    .map(([title, sub], idx) => {
+      const x = xs[idx]
+      const isCore = idx === 1 ? " is-core" : ""
+      const arrow =
+        idx < nodes.length - 1
+          ? `<line class="arch-edge" x1="${x + bw}" y1="${y + bh / 2}" x2="${xs[idx + 1] - 4}" y2="${y + bh / 2}"/><polygon points="${xs[idx + 1] - 5},${y + bh / 2 - 3} ${xs[idx + 1]},${y + bh / 2} ${xs[idx + 1] - 5},${y + bh / 2 + 3}" fill="var(--accent)"/>`
+          : ""
+      return `
       <rect class="arch-node-box${isCore}" x="${x}" y="${y}" width="${bw}" height="${bh}" rx="2"/>
       <text class="arch-node-label" x="${x + bw / 2}" y="${y + 21}" text-anchor="middle">${esc(title)}</text>
       <text class="arch-node-sub" x="${x + bw / 2}" y="${y + 36}" text-anchor="middle">${esc(sub)}</text>
-      ${arrow}`;
-  }).join('');
+      ${arrow}`
+    })
+    .join("")
 
   return `
     <div class="arch-card">
-      <div class="arch-title"><span>${esc(Lx.archTitle)}</span><span>${esc(project.stack[0] || '')} → ${esc(project.stack[project.stack.length - 1] || '')}</span></div>
+      <div class="arch-title"><span>${esc(Lx.archTitle)}</span><span>${esc(project.stack[0] || "")} → ${esc(project.stack[project.stack.length - 1] || "")}</span></div>
       <svg class="arch-svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(project.name)} ${esc(Lx.archTitle)}">${boxes}</svg>
-    </div>`;
+    </div>`
 }
 
 export function renderDev(root, lang) {
-  const d = DEV[lang];
-  const Lx = L[lang];
+  const d = DEV[lang]
+  const Lx = L[lang]
 
   root.innerHTML = `
   <div class="dev-workspace" id="dev-workspace">
@@ -124,7 +170,7 @@ export function renderDev(root, lang) {
           </div>
 
           <nav class="rail-nav" aria-label="Sections">
-            <a href="#top" data-rail-link="top"><span><span class="idx">00</span>${lang === 'vi' ? 'Tổng quan' : 'Overview'}</span></a>
+            <a href="#top" data-rail-link="top"><span><span class="idx">00</span>${lang === "vi" ? "Tổng quan" : "Overview"}</span></a>
             <a href="#experience" data-rail-link="experience"><span><span class="idx">01</span>${esc(d.expTitle)}</span><span class="cnt">${EXPERIENCE.length}</span></a>
             <a href="#skills" data-rail-link="skills"><span><span class="idx">02</span>${esc(Lx.navSkills)}</span><span class="cnt">${SKILLS.length}</span></a>
             <a href="#projects" data-rail-link="projects"><span><span class="idx">03</span>${esc(Lx.navProjects)}</span><span class="cnt" id="rail-proj-count">${PROJECTS.length}</span></a>
@@ -142,7 +188,7 @@ export function renderDev(root, lang) {
             <div class="tldr-grid">
               <div class="tldr-cell">
                 <div class="tldr-label">${esc(Lx.tldrExp)}</div>
-                <div class="tldr-val">${esc(PERSON.years)} ${lang === 'vi' ? 'năm' : 'years'}</div>
+                <div class="tldr-val">${esc(PERSON.years)} ${lang === "vi" ? "năm" : "years"}</div>
                 <div class="tldr-note">Enterprise SaaS & Web</div>
               </div>
               <div class="tldr-cell">
@@ -153,12 +199,12 @@ export function renderDev(root, lang) {
               <div class="tldr-cell">
                 <div class="tldr-label">${esc(Lx.tldrEdu)}</div>
                 <div class="tldr-val">PTIT IT (2018–2022)</div>
-                <div class="tldr-note">${lang === 'vi' ? 'Kỹ sư CNTT' : 'Engineer Degree'}</div>
+                <div class="tldr-note">${lang === "vi" ? "Kỹ sư CNTT" : "Engineer Degree"}</div>
               </div>
               <div class="tldr-cell">
                 <div class="tldr-label">${esc(Lx.tldrLang)}</div>
                 <div class="tldr-val">TOEIC 905 / 990</div>
-                <div class="tldr-note">${lang === 'vi' ? 'Làm việc trực tiếp team Mỹ' : 'Daily US team collab'}</div>
+                <div class="tldr-note">${lang === "vi" ? "Làm việc trực tiếp team Mỹ" : "Daily US team collab"}</div>
               </div>
             </div>
 
@@ -166,9 +212,11 @@ export function renderDev(root, lang) {
               <div class="matcher-top">
                 <div class="matcher-presets">
                   <span class="matcher-label">${esc(Lx.matcherLabel)}:</span>
-                  ${ROLE_PRESETS.map((pr, idx) => `
-                    <button class="preset-btn${idx === 0 ? ' is-active' : ''}" type="button" data-preset="${esc(pr.id)}" data-query="${esc(pr.query)}">${esc(pr.label[lang])}</button>
-                  `).join('')}
+                  ${ROLE_PRESETS.map(
+                    (pr, idx) => `
+                    <button class="preset-btn${idx === 0 ? " is-active" : ""}" type="button" data-preset="${esc(pr.id)}" data-query="${esc(pr.query)}">${esc(pr.label[lang])}</button>
+                  `,
+                  ).join("")}
                 </div>
                 <button class="btn-xs" type="button" id="copy-brief-btn">${esc(Lx.copyBrief)}</button>
               </div>
@@ -193,8 +241,9 @@ export function renderDev(root, lang) {
             </div>
             <div class="exp-list">
               ${EXPERIENCE.map((e, i) => {
-                const period = lang === 'vi' ? (e.periodVi || e.period) : e.period;
-                const searchBlob = `${e.org} ${t(e.role, lang)} ${t(e.summary, lang)}`.toLowerCase();
+                const period = lang === "vi" ? e.periodVi || e.period : e.period
+                const searchBlob =
+                  `${e.org} ${t(e.role, lang)} ${t(e.summary, lang)}`.toLowerCase()
                 return `
                   <article class="exp-row" data-exp-idx="${i}" data-search="${esc(searchBlob)}">
                     <div class="exp-period">
@@ -208,8 +257,8 @@ export function renderDev(root, lang) {
                       </div>
                       <p class="exp-summary">${esc(t(e.summary, lang))}</p>
                     </div>
-                  </article>`;
-              }).join('')}
+                  </article>`
+              }).join("")}
             </div>
           </section>
 
@@ -222,13 +271,15 @@ export function renderDev(root, lang) {
               <p class="dev-sec-sub">${esc(Lx.clickSkillHint)}</p>
             </div>
             <div class="skills-matrix">
-              ${SKILLS.map(g => `
+              ${SKILLS.map(
+                (g) => `
                 <div class="skill-cell">
                   <h3>${esc(t(g.group, lang))}</h3>
                   <div class="skill-items">
-                    ${g.items.map(item => `<button class="skill-chip" type="button" data-skill="${esc(item)}">${esc(item)}</button>`).join('')}
+                    ${g.items.map((item) => `<button class="skill-chip" type="button" data-skill="${esc(item)}">${esc(item)}</button>`).join("")}
                   </div>
-                </div>`).join('')}
+                </div>`,
+              ).join("")}
             </div>
             <p class="skills-foot">${esc(PERSON.education[lang])} · ${esc(PERSON.certification)}</p>
           </section>
@@ -247,18 +298,25 @@ export function renderDev(root, lang) {
 
             <div class="ledger" id="project-ledger">
               ${PROJECTS.map((p, i) => {
-                const searchBlob = `${p.name} ${t(p.type, lang)} ${t(p.role, lang)} ${p.stack.join(' ')} ${t(p.summary, lang)}`.toLowerCase();
+                const searchBlob =
+                  `${p.name} ${t(p.type, lang)} ${t(p.role, lang)} ${p.stack.join(" ")} ${t(p.summary, lang)}`.toLowerCase()
                 return `
                   <article class="ledger-row" data-proj-idx="${i}" data-search="${esc(searchBlob)}">
                     <button class="ledger-trigger" type="button" aria-expanded="false" aria-controls="proj-detail-${i}">
-                      <span class="ledger-num">${String(i + 1).padStart(2, '0')}</span>
+                      <span class="ledger-num">${String(i + 1).padStart(2, "0")}</span>
                       <span class="ledger-year">${esc(p.year)}</span>
                       <span class="ledger-title-wrap">
                         <span class="ledger-name">${esc(p.name)}</span>
                         <span class="ledger-type" style="display:block">${esc(t(p.type, lang))}</span>
                       </span>
                       <span class="ledger-stack-preview">
-                        ${p.stack.slice(0, 4).map(st => `<span class="mini-tag" data-mini-tag="${esc(st)}">${esc(st)}</span>`).join('')}
+                        ${p.stack
+                          .slice(0, 4)
+                          .map(
+                            (st) =>
+                              `<span class="mini-tag" data-mini-tag="${esc(st)}">${esc(st)}</span>`,
+                          )
+                          .join("")}
                       </span>
                       <span class="ledger-chevron" aria-hidden="true">+</span>
                     </button>
@@ -271,17 +329,17 @@ export function renderDev(root, lang) {
                           <span>${esc(Lx.period)}: <b>${esc(p.year)}</b></span>
                         </div>
                         <div class="ledger-full-stack">
-                          ${p.stack.map(st => `<span class="mini-tag" data-mini-tag="${esc(st)}">${esc(st)}</span>`).join('')}
+                          ${p.stack.map((st) => `<span class="mini-tag" data-mini-tag="${esc(st)}">${esc(st)}</span>`).join("")}
                         </div>
-                        ${p.link ? `<div class="ledger-actions"><a class="btn btn-ghost" href="${esc(p.link)}" target="_blank" rel="noopener">${esc(Lx.viewLive)} ↗</a></div>` : ''}
+                        ${p.link ? `<div class="ledger-actions"><a class="btn btn-ghost" href="${esc(p.link)}" target="_blank" rel="noopener">${esc(Lx.viewLive)} ↗</a></div>` : ""}
                       </div>
                       <div>
-                        ${p.image ? `<div style="margin-bottom:.75rem">${media(p.image, p.name + ' preview')}</div>` : ''}
+                        ${p.image ? `<div style="margin-bottom:.75rem">${media(p.image, p.name + " preview")}</div>` : ""}
                         ${renderArchSvg(p, lang)}
                       </div>
                     </div>
-                  </article>`;
-              }).join('')}
+                  </article>`
+              }).join("")}
               <div class="ledger-empty" id="ledger-empty" hidden>${esc(Lx.noProjectMatch)}</div>
             </div>
           </section>
@@ -295,13 +353,15 @@ export function renderDev(root, lang) {
               <p class="dev-sec-sub">${esc(d.interSub)}</p>
             </div>
             <div class="inter-grid">
-              ${INTERSECTION.map(it => `
+              ${INTERSECTION.map(
+                (it) => `
                 <article class="inter-cell">
-                  <span class="badge ${it.real ? 'real' : ''}">${it.real ? esc(Lx.real) : esc(Lx.sample)}</span>
+                  <span class="badge ${it.real ? "real" : ""}">${it.real ? esc(Lx.real) : esc(Lx.sample)}</span>
                   <h3>${esc(t(it.name, lang))}</h3>
                   <div class="inter-tag">${esc(t(it.tag, lang))}</div>
                   <p>${esc(t(it.body, lang))}</p>
-                </article>`).join('')}
+                </article>`,
+              ).join("")}
             </div>
           </section>
 
@@ -324,43 +384,61 @@ export function renderDev(root, lang) {
         </div>
       </div>
     </div>
-  </div>`;
+  </div>`
 }
 
 // =====================================================================
 // ROAMELLER (Scroll-Craft × 3-Method Field Coffee Lab)
 // =====================================================================
 export function formatSec(sec) {
-  const s = Math.max(0, Math.round(sec));
-  const m = Math.floor(s / 60);
-  const r = s % 60;
-  return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+  const s = Math.max(0, Math.round(sec))
+  const m = Math.floor(s / 60)
+  const r = s % 60
+  return `${String(m).padStart(2, "0")}:${String(r).padStart(2, "0")}`
 }
 
 export function trailPathData(seed, w = 360, h = 190) {
-  const amp = 28 + (seed.length % 14);
-  let path = `M16 ${h - 32}`;
-  let lastX = 16, lastY = h - 32;
+  const amp = 28 + (seed.length % 14)
+  let path = `M16 ${h - 32}`
+  let lastX = 16,
+    lastY = h - 32
   for (let x = 16; x <= w - 16; x += 14) {
-    const y = Math.max(24, Math.min(h - 24, h - 36 - Math.abs(Math.sin((x + seed.length * 11) / 48) * amp) - Math.cos((x + seed.length * 5) / 72) * (amp * 0.35)));
-    lastX = x;
-    lastY = y;
-    path += ` L${x} ${y.toFixed(1)}`;
+    const y = Math.max(
+      24,
+      Math.min(
+        h - 24,
+        h -
+          36 -
+          Math.abs(Math.sin((x + seed.length * 11) / 48) * amp) -
+          Math.cos((x + seed.length * 5) / 72) * (amp * 0.35),
+      ),
+    )
+    lastX = x
+    lastY = y
+    path += ` L${x} ${y.toFixed(1)}`
   }
-  const contours = [0, 18, 36, 54].map(off => {
-    let p = `M0 ${h - 14 + off * 0.35}`;
-    for (let x = 0; x <= w; x += 20) {
-      const y = h - 18 + off * 0.3 - Math.sin((x + seed.length * 9) / 42) * (amp * 0.65) - Math.cos((x + seed.length * 4) / 68) * (amp * 0.25);
-      p += ` L${x} ${y.toFixed(1)}`;
-    }
-    return `<path d="${p}" fill="none" stroke="#3F6212" stroke-width="0.8" opacity="${(0.45 - off * 0.006).toFixed(2)}"/>`;
-  }).join('');
-  return { path, contours, lastX, lastY: Number(lastY.toFixed(1)) };
+  const contours = [0, 18, 36, 54]
+    .map((off) => {
+      let p = `M0 ${h - 14 + off * 0.35}`
+      for (let x = 0; x <= w; x += 20) {
+        const y =
+          h -
+          18 +
+          off * 0.3 -
+          Math.sin((x + seed.length * 9) / 42) * (amp * 0.65) -
+          Math.cos((x + seed.length * 4) / 68) * (amp * 0.25)
+        p += ` L${x} ${y.toFixed(1)}`
+      }
+      return `<path d="${p}" fill="none" stroke="#3F6212" stroke-width="0.8" opacity="${(0.45 - off * 0.006).toFixed(2)}"/>`
+    })
+    .join("")
+  return { path, contours, lastX, lastY: Number(lastY.toFixed(1)) }
 }
 
 export function trailAtlasSvg(tr) {
-  const w = 360, h = 190;
-  const { path, contours, lastX, lastY } = trailPathData(tr.id, w, h);
+  const w = 360,
+    h = 190
+  const { path, contours, lastX, lastY } = trailPathData(tr.id, w, h)
   return `
     <svg class="atlas-svg" id="atlas-svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(tr.id)} topographic route">
       <rect width="${w}" height="${h}" fill="#F4EAD2"/>
@@ -369,11 +447,11 @@ export function trailAtlasSvg(tr) {
       <circle cx="16" cy="${h - 32}" r="4.5" fill="#B4532A"/>
       <circle cx="${lastX}" cy="${lastY}" r="4.5" fill="#1E4E5F"/>
       <text x="24" y="20" font-family="JetBrains Mono, monospace" font-size="9" fill="#6B5C49">${esc(tr.km)} KM · ${esc(tr.elevation)}M</text>
-    </svg>`;
+    </svg>`
 }
 
 export function brewSvgFor(methodId) {
-  if (methodId === 'phin') {
+  if (methodId === "phin") {
     return `
       <svg class="brew-svg" viewBox="0 0 260 280" aria-hidden="true">
         <defs>
@@ -411,10 +489,10 @@ export function brewSvgFor(methodId) {
           <path d="M82 64 h96 l-6 -8 H88 z" fill="var(--surface)" stroke="currentColor" stroke-width="2"/>
           <rect x="123" y="48" width="14" height="8" rx="2" fill="var(--surface)" stroke="currentColor" stroke-width="2"/>
         </g>
-      </svg>`;
+      </svg>`
   }
 
-  if (methodId === 'moka') {
+  if (methodId === "moka") {
     return `
       <svg class="brew-svg" viewBox="0 0 260 280" aria-hidden="true">
         <defs>
@@ -460,7 +538,7 @@ export function brewSvgFor(methodId) {
           <path d="M84 52 L130 34 L176 52 Z" fill="var(--surface)" stroke="currentColor" stroke-width="2"/>
           <rect x="123" y="24" width="14" height="10" rx="2" fill="var(--surface)" stroke="currentColor" stroke-width="2"/>
         </g>
-      </svg>`;
+      </svg>`
   }
 
   // default: Pour-over V60
@@ -496,14 +574,14 @@ export function brewSvgFor(methodId) {
       </g>
       <path d="M94 170 h72 l14 78 a8 8 0 0 1 -8 8 H88 a8 8 0 0 1 -8 -8 z" fill="none" stroke="currentColor" stroke-width="2"/>
       <path d="M170 184 h14 q12 0 12 18 v16 q0 12 -12 12 h-8" fill="none" stroke="currentColor" stroke-width="2"/>
-    </svg>`;
+    </svg>`
 }
 
 export function renderRoam(root, lang) {
-  const r = ROAM[lang];
-  const Lx = L[lang];
-  const firstTrail = TRAILS[0];
-  const defaultMethod = COFFEE_LAB[0];
+  const r = ROAM[lang]
+  const Lx = L[lang]
+  const firstTrail = TRAILS[0]
+  const defaultMethod = COFFEE_LAB[0]
 
   root.innerHTML = `
   <div class="roam-journal" id="roam-journal">
@@ -533,8 +611,8 @@ export function renderRoam(root, lang) {
             <a class="btn btn-ghost" href="#diary">${esc(Lx.roamCtaDiary)}</a>
             <a class="btn btn-ghost" href="#coffee">${esc(Lx.roamNavCoffee)}</a>
           </div>
-          <p class="hidden-hint hand" style="margin-top:1.3rem">${clue(lang === 'vi' ? 'Vẫn có một lối về workspace. Gõ `dev`, hoặc bấm la bàn.' : 'A trail back to the workspace. Type `dev`, or tap the compass.', '?')}
-            ${lang === 'vi' ? 'người đứng sau kênh' : 'the one behind the channel'} <b>${esc(CHANNEL.name)}</b></p>
+          <p class="hidden-hint hand" style="margin-top:1.3rem">${clue(lang === "vi" ? "Vẫn có một lối về workspace. Gõ `dev`, hoặc bấm la bàn." : "A trail back to the workspace. Type `dev`, or tap the compass.", "?")}
+            ${lang === "vi" ? "người đứng sau kênh" : "the one behind the channel"} <b>${esc(CHANNEL.name)}</b></p>
           <div class="scroll-cue"><span class="scroll-cue-line"></span><span>${esc(Lx.roamScrollHint)}</span></div>
         </div>
         <aside class="alt-gauge is-peak-hit" id="alt-gauge" aria-label="${esc(Lx.roamAltitude)}">
@@ -574,8 +652,8 @@ export function renderRoam(root, lang) {
         <div class="trail-stage">
           <aside class="trail-pin" id="trail-pin">
             <div class="trail-pin-head">
-              <span class="trail-stage-idx" id="trail-pin-idx">${esc(Lx.roamStop)} 01 / ${String(TRAILS.length).padStart(2, '0')}</span>
-              <span class="route-badge ${firstTrail.type}" id="trail-pin-badge">${firstTrail.type === 'trekking' ? esc(Lx.trekking) : esc(Lx.selfDrive)}</span>
+              <span class="trail-stage-idx" id="trail-pin-idx">${esc(Lx.roamStop)} 01 / ${String(TRAILS.length).padStart(2, "0")}</span>
+              <span class="route-badge ${firstTrail.type}" id="trail-pin-badge">${firstTrail.type === "trekking" ? esc(Lx.trekking) : esc(Lx.selfDrive)}</span>
             </div>
             <h3 id="trail-pin-name">${esc(t(firstTrail.name, lang))}</h3>
             <p class="tl-meta" id="trail-pin-region" style="color:var(--muted);margin-bottom:.75rem">${esc(t(firstTrail.region, lang))}</p>
@@ -590,16 +668,18 @@ export function renderRoam(root, lang) {
           </aside>
 
           <div class="trail-chapters" id="trail-chapters">
-            ${TRAILS.map((tr, i) => `
-              <button class="trail-chapter${i === 0 ? ' is-active' : ''}" type="button" data-trail-idx="${i}">
+            ${TRAILS.map(
+              (tr, i) => `
+              <button class="trail-chapter${i === 0 ? " is-active" : ""}" type="button" data-trail-idx="${i}">
                 <div class="trail-chapter-top">
-                  <span class="trail-chapter-num">${String(i + 1).padStart(2, '0')}</span>
-                  <span class="route-badge ${tr.type}">${tr.type === 'trekking' ? esc(Lx.trekking) : esc(Lx.selfDrive)}</span>
+                  <span class="trail-chapter-num">${String(i + 1).padStart(2, "0")}</span>
+                  <span class="route-badge ${tr.type}">${tr.type === "trekking" ? esc(Lx.trekking) : esc(Lx.selfDrive)}</span>
                 </div>
                 <h3>${esc(t(tr.name, lang))}</h3>
                 <div class="trail-chapter-meta">${esc(t(tr.region, lang))} · ${tr.km} ${esc(Lx.km)} · ${tr.elevation}m</div>
                 <p class="trail-chapter-note">${esc(t(tr.note, lang))}</p>
-              </button>`).join('')}
+              </button>`,
+            ).join("")}
           </div>
         </div>
       </div>
@@ -617,12 +697,14 @@ export function renderRoam(root, lang) {
             </div>
             <div class="reel-viewport" id="reel-viewport">
               <div class="reel-track" id="reel-track">
-                ${EPISODES.map(ep => `
-                  <a class="stamp" href="${esc(CHANNEL.url)}" target="_blank" rel="noopener" aria-label="${esc(t(ep.title, lang))}">
-                    <div class="film-frame" data-label="${esc(Lx.placeholderImg)}">${ep.image ? `<img src="${esc(ep.image)}" alt="" style="width:100%;height:100%;object-fit:cover" loading="lazy">` : ''}</div>
+                ${EPISODES.map(
+                  (ep) => `
+                  <a class="stamp" href="${renderVideoLink(esc(CHANNEL.url), esc(ep.tiktokVideoId))}" target="_blank" rel="noopener" aria-label="${esc(t(ep.title, lang))}">
+                    <div class="film-frame" data-label="${esc(Lx.placeholderImg)}">${ep.image ? `<img src="${esc(ep.image)}" alt="" style="width:100%;height:100%;object-fit:cover" loading="lazy">` : ""}</div>
                     <div class="tag">${esc(ep.tag)} · ${esc(ep.id.toUpperCase())}</div>
                     <div class="cap">${esc(t(ep.title, lang))}</div>
-                  </a>`).join('')}
+                  </a>`,
+                ).join("")}
               </div>
             </div>
             <div class="reel-foot">
@@ -647,11 +729,13 @@ export function renderRoam(root, lang) {
         </div>
 
         <div class="brew-tabs" role="tablist" aria-label="${esc(Lx.coffeeTitle)}">
-          ${COFFEE_LAB.map((m, idx) => `
-            <button class="brew-tab${idx === 0 ? ' is-active' : ''}" type="button" role="tab" aria-selected="${idx === 0}" data-brew-method="${esc(m.id)}">
+          ${COFFEE_LAB.map(
+            (m, idx) => `
+            <button class="brew-tab${idx === 0 ? " is-active" : ""}" type="button" role="tab" aria-selected="${idx === 0}" data-brew-method="${esc(m.id)}">
               <span>${esc(t(m.name, lang))}</span>
               <small>${esc(t(m.badge, lang))}</small>
-            </button>`).join('')}
+            </button>`,
+          ).join("")}
         </div>
 
         <div class="brew-lab-grid" id="brew-lab" data-method="${esc(defaultMethod.id)}" data-phase="${esc(defaultMethod.steps[0].phase)}" data-playing="false" data-iced="false">
@@ -718,7 +802,7 @@ export function renderRoam(root, lang) {
       </div>
     </section>
 
-    <button type="button" class="alt-sticky-hud is-peak-hit" id="alt-sticky-hud" aria-hidden="true" tabindex="-1" title="${lang === 'vi' ? 'Về đầu trang' : 'Back to top'}">
+    <button type="button" class="alt-sticky-hud is-peak-hit" id="alt-sticky-hud" aria-hidden="true" tabindex="-1" title="${lang === "vi" ? "Về đầu trang" : "Back to top"}">
       <span class="alt-sticky-top">
         <span class="alt-sticky-title"><i class="alt-beacon" aria-hidden="true"></i>${esc(Lx.roamAltitude)}</span>
         <span class="alt-sticky-region" id="alt-sticky-region">${esc(t(ELEVATION_MILESTONES[0].region, lang))}</span>
@@ -731,7 +815,7 @@ export function renderRoam(root, lang) {
       <span class="alt-sticky-bar" aria-hidden="true"><span class="alt-sticky-fill" id="alt-sticky-fill"></span></span>
     </button>
   </div>
-  `;
+  `
 }
 
-export { CHANNEL, PERSON, L };
+export { CHANNEL, PERSON, L }

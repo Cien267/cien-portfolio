@@ -1,6 +1,7 @@
 ﻿// fx.js — compass, clues, scroll-craft journal, 1:1 coffee lab, dev dossier interactions.
-import { PERSON, EXPERIENCE, PROJECTS, SKILLS, L, TRAILS, COFFEE_LAB, ELEVATION_MILESTONES } from './content.js';
+import { PERSON, EXPERIENCE, PROJECTS, SKILLS, L, TRAILS, EPISODES, COFFEE_LAB, ELEVATION_MILESTONES } from './content.js';
 import { brewSvgFor, formatSec, trailAtlasSvg } from './render.js';
+import { initReel3D, cleanupReel3D } from './reel3d.js';
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // ---------- COMPASS ----------
@@ -239,27 +240,6 @@ function updateRoamScroll() {
         }
       });
       if (bestIdx !== activeTrailIdx) selectTrail(bestIdx, false);
-    }
-  }
-
-  // Act III: Horizontal Filmstrip Rail scrub (desktop & mobile when sticky)
-  const runway = document.getElementById('reel-runway');
-  const sticky = runway?.querySelector('.reel-sticky');
-  const viewport = document.getElementById('reel-viewport');
-  const track = document.getElementById('reel-track');
-  if (runway && sticky && viewport && track) {
-    const stickyStyle = getComputedStyle(sticky);
-    if (stickyStyle.position === 'sticky' && !reduceMotion) {
-      const rect = runway.getBoundingClientRect();
-      const stickyTop = parseFloat(stickyStyle.top) || 0;
-      const totalRun = Math.max(1, runway.offsetHeight - sticky.offsetHeight);
-      const reelP = Math.max(0, Math.min(1, (stickyTop - rect.top) / totalRun));
-      const maxShift = Math.max(0, track.scrollWidth - viewport.clientWidth);
-      journal.style.setProperty('--reel-x', (reelP * maxShift).toFixed(1));
-      journal.style.setProperty('--reel-p', reelP.toFixed(4));
-    } else {
-      journal.style.setProperty('--reel-x', '0');
-      journal.style.setProperty('--reel-p', '0');
     }
   }
 
@@ -901,10 +881,14 @@ function setupDevWorkspace() {
 let compassBound = false;
 function init() {
   if (!compassBound) { setupCompass(); compassBound = true; }
+  cleanupReel3D();
   setupClues();
   setupRoamScrollCraft();
   setupCoffeeLab();
   setupDevWorkspace();
+  if (document.getElementById('channel')) {
+    initReel3D({ episodes: EPISODES, lang: window.Cien?.lang || 'vi' });
+  }
 }
 window.addEventListener('cien:rendered', init);
 init();

@@ -103,6 +103,9 @@ export const L = {
     ratio: "Tỉ lệ",
     episodes: "thước phim",
     watchOnTiktok: "Xem trên TikTok",
+    reelScrollCue: "Cuộn để lướt không gian 3D · Bấm thẻ để xem trên TikTok",
+    reelPrev: "Thước phim trước",
+    reelNext: "Thước phim tiếp",
     placeholderImg: "Ảnh sắp được thêm",
     // dev dossier labels
     copyEmail: "Copy email",
@@ -196,6 +199,9 @@ export const L = {
     ratio: "Ratio",
     episodes: "frames",
     watchOnTiktok: "Watch on TikTok",
+    reelScrollCue: "Scroll to orbit 3D frames · Click any card for TikTok",
+    reelPrev: "Previous frame",
+    reelNext: "Next frame",
     placeholderImg: "Image coming soon",
     // dev dossier labels
     copyEmail: "Copy email",

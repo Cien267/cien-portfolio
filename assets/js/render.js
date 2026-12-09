@@ -685,34 +685,72 @@ export function renderRoam(root, lang) {
       </div>
     </section>
 
-    <!-- ACT III: HORIZONTAL FILMSTRIP RAIL -->
+    <!-- ACT III: 3D CAMPFIRE REEL STAGE -->
     <section class="reel-act" id="channel">
-      <div class="reel-runway" id="reel-runway">
-        <div class="reel-sticky">
-          <div class="container">
-            <div class="sec-head">
-              <p class="kicker">02</p>
+      <div class="reel-stage" id="reel-stage">
+        <canvas class="reel-webgl" id="reel-webgl" aria-hidden="true"></canvas>
+        <div class="reel-vignette" aria-hidden="true"></div>
+        <div class="reel-stage-inner">
+          <div class="reel-header">
+            <div class="reel-head-copy reel-head-anim">
+              <p class="kicker">02 · ${esc(CHANNEL.platform)} ${esc(CHANNEL.handle)}</p>
               <h2 class="sec-title">${esc(r.channelTitle)}</h2>
               <p class="sec-sub">${esc(r.channelSub)}</p>
             </div>
-            <div class="reel-viewport" id="reel-viewport">
-              <div class="reel-track" id="reel-track">
-                ${EPISODES.map(
-                  (ep) => `
-                  <a class="stamp" href="${renderVideoLink(esc(CHANNEL.url), esc(ep.tiktokVideoId))}" target="_blank" rel="noopener" aria-label="${esc(t(ep.title, lang))}">
-                    <div class="film-frame" data-label="${esc(Lx.placeholderImg)}">${ep.image ? `<img src="${esc(ep.image)}" alt="" style="width:100%;height:100%;object-fit:cover" loading="lazy">` : ""}</div>
-                    <div class="tag">${esc(ep.tag)} · ${esc(ep.id.toUpperCase())}</div>
-                    <div class="cap">${esc(t(ep.title, lang))}</div>
-                  </a>`,
-                ).join("")}
+            <div class="reel-telemetry reel-head-anim" aria-live="polite">
+              <div class="reel-telemetry-top">
+                <span class="reel-active-num" id="reel-active-num">01 / ${String(EPISODES.length).padStart(2, "0")}</span>
+                <span class="reel-active-tag" id="reel-active-tag">${esc(EPISODES[0].tag)} · ${esc(EPISODES[0].id.toUpperCase())}</span>
+              </div>
+              <div class="reel-active-title" id="reel-active-title">${esc(t(EPISODES[0].title, lang))}</div>
+              <div class="reel-nav-btns">
+                <button class="reel-step-btn" id="reel-prev" type="button" aria-label="${esc(Lx.reelPrev)}">←</button>
+                <button class="reel-step-btn" id="reel-next" type="button" aria-label="${esc(Lx.reelNext)}">→</button>
               </div>
             </div>
-            <div class="reel-foot">
-              <div style="display:flex;align-items:center;gap:.75rem;flex-wrap:wrap">
-                <a class="btn btn-primary" href="${esc(CHANNEL.url)}" target="_blank" rel="noopener">${esc(Lx.roamCtaChannel)} · ${esc(CHANNEL.handle)} ↗</a>
-                <span class="badge">${EPISODES.length} ${esc(Lx.episodes)}</span>
-              </div>
-              <div class="reel-meter" aria-hidden="true"><div class="reel-meter-fill"></div></div>
+          </div>
+
+          <div class="reel-perspective">
+            <div class="reel-cards-stage" id="reel-cards-stage">
+              ${EPISODES.map(
+                (ep, idx) => `
+                <a class="reel-card${idx === 0 ? " is-active" : ""}" href="${renderVideoLink(esc(CHANNEL.url), esc(ep.tiktokVideoId))}" target="_blank" rel="noopener" data-reel-idx="${idx}" aria-label="${esc(t(ep.title, lang))} — ${esc(Lx.watchOnTiktok)}">
+                  <div class="reel-card-sprockets" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+                  <div class="reel-card-media">
+                    ${ep.image ? `<img src="${esc(ep.image)}" alt="${esc(t(ep.title, lang))}" loading="eager" decoding="async">` : `<div class="ph" data-label="${esc(Lx.placeholderImg)}"></div>`}
+                    <div class="reel-card-glare" aria-hidden="true"></div>
+                    <div class="reel-card-scrim" aria-hidden="true"></div>
+                  </div>
+                  <div class="reel-card-top">
+                    <span class="reel-card-idx">${esc(ep.id.toUpperCase())}</span>
+                    <span class="reel-card-play" aria-hidden="true">▶</span>
+                  </div>
+                  <div class="reel-card-body">
+                    <span class="reel-card-tag">${esc(ep.tag)}</span>
+                    <h3 class="reel-card-title">${esc(t(ep.title, lang))}</h3>
+                    <span class="reel-card-cta">${esc(Lx.watchOnTiktok)} ↗</span>
+                  </div>
+                </a>`,
+              ).join("")}
+            </div>
+          </div>
+
+          <div class="reel-foot">
+            <div class="reel-foot-left">
+              <a class="btn btn-primary reel-cta-btn" href="${esc(CHANNEL.url)}" target="_blank" rel="noopener">${esc(Lx.roamCtaChannel)} · ${esc(CHANNEL.handle)} ↗</a>
+              <span class="reel-count-pill">${EPISODES.length} ${esc(Lx.episodes)}</span>
+            </div>
+            <div class="reel-dots" role="navigation" aria-label="${esc(r.channelTitle)}">
+              ${EPISODES.map(
+                (ep, idx) => `
+                <button class="reel-dot${idx === 0 ? " is-active" : ""}" type="button" data-reel-dot="${idx}" aria-label="${esc(t(ep.title, lang))}">
+                  <span>${String(idx + 1).padStart(2, "0")}</span>
+                </button>`,
+              ).join("")}
+            </div>
+            <div class="reel-foot-right">
+              <span class="reel-scroll-cue">${esc(Lx.reelScrollCue)}</span>
+              <div class="reel-meter" aria-hidden="true"><div class="reel-meter-fill" id="reel-meter-fill"></div></div>
             </div>
           </div>
         </div>

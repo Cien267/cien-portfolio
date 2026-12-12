@@ -582,6 +582,15 @@ export function renderRoam(root, lang) {
   const Lx = L[lang]
   const firstTrail = TRAILS[0]
   const defaultMethod = COFFEE_LAB[0]
+  const renderType = (type) => {
+    if (type === "trekking") {
+      return esc(Lx.trekking)
+    } else if (type === "hiking") {
+      return esc(Lx.hiking)
+    } else {
+      return esc(Lx.selfDrive)
+    }
+  }
 
   root.innerHTML = `
   <div class="roam-journal" id="roam-journal">
@@ -673,7 +682,7 @@ export function renderRoam(root, lang) {
               <button class="trail-chapter${i === 0 ? " is-active" : ""}" type="button" data-trail-idx="${i}">
                 <div class="trail-chapter-top">
                   <span class="trail-chapter-num">${String(i + 1).padStart(2, "0")}</span>
-                  <span class="route-badge ${tr.type}">${tr.type === "trekking" ? esc(Lx.trekking) : esc(Lx.selfDrive)}</span>
+                  <span class="route-badge ${tr.type}">${renderType(tr.type)}</span>
                 </div>
                 <h3>${esc(t(tr.name, lang))}</h3>
                 <div class="trail-chapter-meta">${esc(t(tr.region, lang))} · ${tr.km} ${esc(Lx.km)} · ${tr.elevation}m</div>

@@ -136,7 +136,6 @@ export const L = {
     brandSub: "Full-stack Developer",
     navProjects: "Projects",
     navSkills: "Skills",
-    navIntersect: "Intersection",
     navContact: "Contact",
     navRoam: "The Roameller",
     navDev: "Back to workspace",
@@ -236,9 +235,9 @@ export const DEV = {
   vi: {
     kicker: "CIEN.OS // WORKSPACE",
     headline: "Full-stack Developer.",
-    sub: `${PERSON.years} năm xây sản phẩm SaaS doanh nghiệp & web khách hàng. Vững frontend, chắc backend, tư duy hệ thống.`,
+    sub: `${PERSON.years} năm xây dựng các sản phẩm SaaS doanh nghiệp & phần mềm khách hàng. Vững frontend, chắc backend, tư duy hệ thống.`,
     intro:
-      "Tôi biến workflow phức tạp thành hệ thống rõ ràng, hiệu năng cao, dễ bảo trì. React · Vue · NestJS · .NET. Và khi tan làm, tôi lập tức đóng gói ba lô — xem thêm ở chế độ ẩn.",
+      "Biến workflow phức tạp thành hệ thống rõ ràng, hiệu năng cao, dễ bảo trì. React · Vue · NodeJS · .NET. Khi tan làm là một cuộc sống khác — xem thêm ở chế độ ẩn.",
     terminalTitle: "cien@workspace ~ %",
     terminalBody: [
       "$ whoami",
@@ -289,7 +288,6 @@ export const DEV = {
     expSub: "5+ years, from fresher to Software Engineer at enterprise scale.",
     projTitle: "Flagship projects",
     projSub: "Real shipped products. Technical depth in each case.",
-    interTitle: "Intersection",
     interSub:
       "Tools I built myself to solve real needs of outdoor life, fitness, and travel.",
     interBadge: "Engineering × Outdoor life",
@@ -568,64 +566,6 @@ export const PROJECTS = [
       en: "Offline-first PWA for workout tracking, progression, body composition, visualization. Local-first IndexedDB + Dexie, no backend. Set-by-set, templates, auto-fill, rest timer, progressive overload. 1RM, PR, volume, muscle distribution.",
     },
     image: null,
-  },
-]
-
-// ---------- Intersection (dual-use tech) ----------
-export const INTERSECTION = [
-  {
-    real: true,
-    name: "Forge · Personal Fitness OS",
-    tag: { vi: "Rèn luyện thể lực ngoài trời", en: "Training on the trail" },
-    body: {
-      vi: "PWA offline-first, không backend — ghi bài tập & tiến bộ kể cả khi không có sóng giữa núi. Đúng điều kiện của một bản thể Roameller.",
-      en: "Offline-first PWA, no backend — log workouts & progress with no signal in the mountains. Exactly a Roameller’s conditions.",
-    },
-  },
-  {
-    real: true,
-    name: "Cienergy",
-    tag: { vi: "Pha & bán cà phê ngoài trời", en: "Coffee on & off the trail" },
-    body: {
-      vi: "Ứng dụng đặt cà phê mobile-first của tôi; tinh thần nó thấm vào góc pha pour-over dã ngoại của Cien.",
-      en: "My mobile-first coffee ordering app; its spirit runs into Cien’s trail pour-over corner.",
-    },
-  },
-  {
-    real: true,
-    name: "Só Trọ",
-    tag: { vi: "Sống lưu động", en: "Living on the move" },
-    body: {
-      vi: "Quản lý hợp đồng/điện nước tự động cho chủ trọ — kỹ thuật của một người không ở nhà.",
-      en: "Auto contract/utility management for landlords — engineering by someone who isn’t at home.",
-    },
-  },
-  {
-    real: false,
-    name: { vi: "Trang bị (Pack List)", en: "Pack List" },
-    tag: { vi: "Cắm trại & đi rừng", en: "Camping & forest" },
-    body: {
-      vi: "(Mẫu) Checklist trang bị + nhắc nhở cân nặng, offline. Hiện đã có bản tương tác ở chế độ Roameller.",
-      en: "(Sample) Offline gear checklist + weight reminder. An interactive version already lives in Roameller mode.",
-    },
-  },
-  {
-    real: false,
-    name: { vi: "Cung đường (Trail Atlas)", en: "Trail Atlas" },
-    tag: { vi: "Du lịch tự túc & phượt", en: "Self-drive & moto trips" },
-    body: {
-      vi: "(Mẫu) Bản đồ địa hình offline, lưu cung đường, đồng bộ nhật ký đường mòn từ chế độ Roameller.",
-      en: "(Sample) Offline topographic maps, saved routes, syncing trail diary from Roameller mode.",
-    },
-  },
-  {
-    real: false,
-    name: { vi: "Pour Timer", en: "Pour Timer" },
-    tag: { vi: "Cà phê dã ngoại", en: "Trail coffee" },
-    body: {
-      vi: "(Mẫu) Đồng hồ pha pour-over + tính tỉ lệ nước/cà phê. Ý tưởng gốc của hiệu ứng chuyển cảnh.",
-      en: "(Sample) Pour-over timer + water/coffee ratio. The origin of the transition effect.",
-    },
   },
 ]
 

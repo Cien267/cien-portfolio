@@ -27,10 +27,6 @@ const esc = (str) =>
 const renderVideoLink = (channelUrl, videoId) =>
   `${channelUrl}/video/${videoId}`
 
-function clue(text, label) {
-  return `<button class="clue" type="button" data-clue aria-label="clue">${label ?? "?"}<span class="tip">${esc(text)}</span></button>`
-}
-
 function ph(label, cls = "") {
   return `<div class="ph ${cls}" data-label="${esc(label)}" role="img" aria-label="${esc(label)}"></div>`
 }
@@ -597,8 +593,6 @@ export function renderRoam(root, lang) {
             <a class="btn btn-ghost" href="#diary">${esc(Lx.roamCtaDiary)}</a>
             <a class="btn btn-ghost" href="#coffee">${esc(Lx.roamNavCoffee)}</a>
           </div>
-          <p class="hidden-hint hand" style="margin-top:1.3rem">${clue(lang === "vi" ? "Vẫn có một lối về workspace. Gõ `dev`, hoặc bấm la bàn." : "A trail back to the workspace. Type `dev`, or tap the compass.", "?")}
-            ${lang === "vi" ? "người đứng sau kênh" : "the one behind the channel"} <b>${esc(CHANNEL.name)}</b></p>
           <div class="scroll-cue"><span class="scroll-cue-line"></span><span>${esc(Lx.roamScrollHint)}</span></div>
         </div>
         <aside class="alt-gauge is-peak-hit" id="alt-gauge" aria-label="${esc(Lx.roamAltitude)}">

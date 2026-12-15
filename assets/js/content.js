@@ -62,8 +62,7 @@ export const L = {
     contactPhone: "Điện thoại",
     contactLocation: "Nơi ở",
     socialChannel: "Kênh Cien không ở nhà",
-    footerNote:
-      "Được dựng bằng HTML/CSS/JS thuần. Không tracking. Không cookie.",
+    footerNote: "Cien · The Roameller",
     hiddenHint: "Ctrl/⌘K",
     // roam labels
     roamNavDiary: "Nhật ký đường mòn",
@@ -160,7 +159,7 @@ export const L = {
     contactPhone: "Phone",
     contactLocation: "Based in",
     socialChannel: "Cien không ở nhà channel",
-    footerNote: "Built with vanilla HTML/CSS/JS. No tracking. No cookies.",
+    footerNote: "Cien · The Roameller",
     hiddenHint: "Ctrl/⌘K",
     roamNavDiary: "Trail diary",
     roamNavChannel: "Cien không ở nhà",
@@ -316,8 +315,6 @@ export const ROAM = {
       "Ba công thức chuẩn: Pour-over V60, Phin Việt Nam và Moka Pot. Đồng hồ & mô phỏng chạy chuẩn theo từng giây, từng phút thực tế.",
     footerNote:
       "Cuốn sổ tay này không bao giờ đóng. Luôn có thêm một con đường phía trước.",
-    // clues
-    clueHint: "Manh mối",
   },
   en: {
     kicker: "CIEN KHÔNG Ở NHÀ // FIELD JOURNAL",
@@ -333,7 +330,6 @@ export const ROAM = {
       "Three standard field recipes: Pour-over V60, Vietnamese Phin, and Moka Pot. Real-time 1:1 extraction timer & physics simulation.",
     footerNote:
       "This journal never closes. There is always another road ahead.",
-    clueHint: "Clue",
   },
 }
 

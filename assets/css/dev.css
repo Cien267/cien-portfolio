@@ -1025,7 +1025,7 @@
   gap: 0.6rem;
 }
 
-/* ============================ FOOTER & CLUE HUD ============================ */
+/* ============================ FOOTER ============================ */
 [data-mode="dev"] footer {
   border-top: 1px solid var(--line);
   padding-block: 1.75rem;
@@ -1047,13 +1047,6 @@
 [data-mode="dev"] .term-whisper:hover {
   opacity: 1;
   color: var(--ink);
-}
-
-[data-mode="dev"] .clue-hud {
-  background: var(--surface);
-  border-color: var(--line);
-  color: var(--muted);
-  border-radius: var(--radius);
 }
 
 @media (prefers-reduced-motion: reduce) {

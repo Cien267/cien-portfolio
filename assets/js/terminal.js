@@ -19,7 +19,6 @@ const COMMANDS = [
   "whoami",
   "coffee",
   "compass",
-  "clues",
   "contact",
   "lang",
   "lang vi",
@@ -96,7 +95,7 @@ function run(raw) {
       <b>roam</b> / <b>sudo roam</b> — ${t("sang The Roameller", "go to The Roameller")}<br>
       <b>dev</b> / <b>exit</b> / <b>home</b> — ${t("về workspace Lập trình viên", "back to Developer workspace")}<br>
       <b>whoami</b> · <b>stack</b> · <b>status</b> · <b>contact</b> · <b>channel</b><br>
-      <b>coffee</b> · <b>compass</b> · <b>clues</b> · <b>ls</b><br>
+      <b>coffee</b> · <b>compass</b> · <b>ls</b><br>
       <b>copy</b> · <b>print</b> · <b>lang vi</b> / <b>lang en</b> · <b>clear</b>`)
     return
   }
@@ -207,12 +206,6 @@ function run(raw) {
     }
     comp.click()
     print(t("la bàn đã chỉ hướng…", "compass points the way…"))
-    return
-  }
-  if (c === "clues") {
-    const n = document.querySelectorAll(".clue.found").length,
-      total = document.querySelectorAll(".clue").length
-    print(t(`manh mối: ${n}/${total}`, `clues: ${n}/${total}`))
     return
   }
   if (c.startsWith("lang")) {

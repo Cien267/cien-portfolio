@@ -1,4 +1,4 @@
-﻿// fx.js — compass, clues, scroll-craft journal, 1:1 coffee lab, dev dossier interactions.
+﻿// fx.js — compass, scroll-craft journal, 1:1 coffee lab, dev dossier interactions.
 import {
   PERSON,
   EXPERIENCE,
@@ -55,51 +55,6 @@ function setupCompass() {
       }),
     )
   })
-}
-
-// ---------- CLUES ----------
-const FOUND_KEY = "cien.clues"
-function foundClues() {
-  try {
-    return new Set(JSON.parse(localStorage.getItem(FOUND_KEY) || "[]"))
-  } catch {
-    return new Set()
-  }
-}
-function saveClues(set) {
-  localStorage.setItem(FOUND_KEY, JSON.stringify([...set]))
-}
-
-function setupClues() {
-  const hud = document.getElementById("clue-hud")
-  const all = document.querySelectorAll(".clue")
-  const total = all.length
-  const found = foundClues()
-  all.forEach((c, i) => {
-    const id = `${location.pathname}#${i}`
-    if (found.has(id)) c.classList.add("found")
-    c.addEventListener("click", (e) => {
-      e.preventDefault()
-      c.classList.add("found")
-      found.add(id)
-      saveClues(found)
-      renderHud(hud, document.querySelectorAll(".clue.found").length, total)
-    })
-  })
-  renderHud(hud, document.querySelectorAll(".clue.found").length, total)
-}
-function renderHud(hud, n, total) {
-  if (!hud) return
-  if (!total) {
-    hud.hidden = true
-    return
-  }
-  hud.hidden = false
-  const lang = window.Cien?.lang || "vi"
-  hud.innerHTML =
-    lang === "vi"
-      ? `Manh mối <b>${n}</b>/${total}`
-      : `Clues <b>${n}</b>/${total}`
 }
 
 // ---------- ROAMELLER SCROLL-CRAFT ENGINE ----------
@@ -913,7 +868,6 @@ function setupRailSpy() {
     },
     { rootMargin: "-18% 0px -65% 0px", threshold: 0.01 },
   )
-
   ;["top", "experience", "skills", "projects", "contact"].forEach((id) => {
     const el = document.getElementById(id)
     if (el) railObserver.observe(el)
@@ -1020,7 +974,6 @@ function init() {
     compassBound = true
   }
   cleanupReel3D()
-  setupClues()
   setupRoamScrollCraft()
   setupCoffeeLab()
   setupDevWorkspace()

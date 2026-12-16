@@ -342,7 +342,7 @@ export function renderDev(root, lang) {
             <div class="contact-strip">
               <div>
                 <div class="dev-sec-title">
-                  <span class="dev-sec-num">05</span>
+                  <span class="dev-sec-num">04</span>
                   <h2>${esc(Lx.contactTitle)}</h2>
                 </div>
                 <p class="dev-sec-sub" style="margin-top:.35rem">${esc(Lx.contactSub)}</p>

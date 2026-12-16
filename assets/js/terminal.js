@@ -140,8 +140,8 @@ function run(raw) {
   if (c === "whoami") {
     print(
       t(
-        `${PERSON.name} (${PERSON.fullName}) — Full-stack Developer + The Roameller`,
-        `${PERSON.name} (${PERSON.fullName}) — Full-stack Developer + The Roameller`,
+        `${PERSON.name} (${PERSON.fullName}) — Software Engineer + The Roameller`,
+        `${PERSON.name} (${PERSON.fullName}) — Software Engineer + The Roameller`,
       ),
     )
     return

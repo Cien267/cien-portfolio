@@ -2,7 +2,7 @@
 
 Một trang portfolio cá nhân cho **Cien (Kien Nguyen Duc)**, nối hai bản thể:
 
-1. **Lập trình viên (mặc định)** — Full-stack Developer sắc sảo, chỉn chu, đáng tin cậy.
+1. **Lập trình viên (mặc định)** — Software Engineer sắc sảo, chỉn chu, đáng tin cậy.
 2. **Cien — The Roameller (bản thể ẩn / chế độ khám phá)** — nhật ký xê dịch, phượt xe máy, trekking, cắm trại, pha cà phê dã ngoại, kênh **Cien không ở nhà**.
 
 Không build, không dependency runtime. Thuần HTML + CSS + JS. Song ngữ **Tiếng Việt / English**.
@@ -17,11 +17,11 @@ npx serve .        # / hoặc python -m http.server
 
 ## Đường dẫn & truy cập trực tiếp
 
-| Chế độ | Đường dẫn | Alias |
-|---|---|---|
-| Developer (mặc định) | `/` → `index.html` | `/dev`, `/developer`, `?mode=dev` |
-| The Roameller | `/roameller.html` | `/roameller`, `/roam`, `/khong-o-nha`, `/cien-khong-o-nha`, `?mode=roam` |
-| Chia sẻ ngôn ngữ | `?lang=vi` / `?lang=en` | lưu `localStorage: cien.lang` |
+| Chế độ               | Đường dẫn               | Alias                                                                    |
+| -------------------- | ----------------------- | ------------------------------------------------------------------------ |
+| Developer (mặc định) | `/` → `index.html`      | `/dev`, `/developer`, `?mode=dev`                                        |
+| The Roameller        | `/roameller.html`       | `/roameller`, `/roam`, `/khong-o-nha`, `/cien-khong-o-nha`, `?mode=roam` |
+| Chia sẻ ngôn ngữ     | `?lang=vi` / `?lang=en` | lưu `localStorage: cien.lang`                                            |
 
 Ví dụ chia sẻ: `…/roameller.html?lang=en`, `…/?mode=roam`, `…/roameller?lang=vi`.
 
@@ -60,9 +60,9 @@ assets/img/…          để thêm ảnh thật (xem README trong từng thư m
 
 Site chạy hoàn toàn với placeholder art. Để thêm ảnh:
 
-- `assets/img/roam/`   — ảnh field journal, cung đường, trại, cà phê. Tên gợi ý trong `content.js`.
+- `assets/img/roam/` — ảnh field journal, cung đường, trại, cà phê. Tên gợi ý trong `content.js`.
 - `assets/img/channel/`— ảnh thumbnail cho "thước phim" kênh **Cien không ở nhà**.
-- `assets/img/dev/`    — ảnh chân dung, ảnh dự án.
+- `assets/img/dev/` — ảnh chân dung, ảnh dự án.
 
 Điền `image: "/assets/img/…"` vào phần tương ứng trong `assets/js/content.js`; placeholder tự động thay thế khi không có ảnh.
 

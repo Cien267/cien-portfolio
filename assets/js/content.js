@@ -13,7 +13,7 @@ export const CHANNEL = {
 export const PERSON = {
   name: "Cien",
   fullName: "Kien Nguyen Duc",
-  role: { vi: "Full-stack Developer", en: "Full-stack Developer" },
+  role: { vi: "Software Engineer", en: "Software Engineer" },
   tagline: {
     vi: "Xây hệ thống sắc sảo. Đêm nào cũng đóng gói ba lô.",
     en: "Ship sharp systems. Pack the bag every night.",
@@ -34,7 +34,7 @@ export const PERSON = {
 // ---------- UI labels ----------
 export const L = {
   vi: {
-    brandSub: "Full-stack Developer",
+    brandSub: "Software Engineer",
     navProjects: "Dự án",
     navSkills: "Kỹ năng",
     navIntersect: "Điểm giao thoa",
@@ -57,7 +57,7 @@ export const L = {
     real: "dữ liệu thật",
     contactTitle: "Hãy xây điều gì đó bền vững.",
     contactSub:
-      "Tôi nhận việc full-stack, kiến trúc frontend, và những dự án kết hợp kỹ thuật với cuộc sống ngoài trời.",
+      "Luôn tìm kiếm những cơ hội hợp tác. Liên hệ qua email hoặc điện thoại.",
     contactEmail: "Email",
     contactPhone: "Điện thoại",
     contactLocation: "Nơi ở",
@@ -132,7 +132,7 @@ export const L = {
       "Bấm vào bất kỳ công nghệ nào để lọc nhanh kinh nghiệm & dự án liên quan.",
   },
   en: {
-    brandSub: "Full-stack Developer",
+    brandSub: "Software Engineer",
     navProjects: "Projects",
     navSkills: "Skills",
     navContact: "Contact",
@@ -154,7 +154,7 @@ export const L = {
     real: "real data",
     contactTitle: "Let’s build something lasting.",
     contactSub:
-      "Open to full-stack roles, frontend architecture, and projects blending engineering with an outdoor life.",
+      "Always looking for collaboration opportunities. Reach out via email or phone.",
     contactEmail: "Email",
     contactPhone: "Phone",
     contactLocation: "Based in",
@@ -233,14 +233,14 @@ export const L = {
 export const DEV = {
   vi: {
     kicker: "CIEN.OS // WORKSPACE",
-    headline: "Full-stack Developer.",
+    headline: "Software Engineer.",
     sub: `${PERSON.years} năm xây dựng các sản phẩm SaaS doanh nghiệp & phần mềm khách hàng. Vững frontend, chắc backend, tư duy hệ thống.`,
     intro:
       "Biến workflow phức tạp thành hệ thống rõ ràng, hiệu năng cao, dễ bảo trì. React · Vue · NodeJS · .NET. Khi tan làm là một cuộc sống khác — xem thêm ở chế độ ẩn.",
     terminalTitle: "cien@workspace ~ %",
     terminalBody: [
       "$ whoami",
-      "cien — Full-stack Developer",
+      "cien — Software Engineer",
       "$ stack --core",
       "Vue 3 · React · TypeScript · NestJS · .NET · Vite",
       "$ status",
@@ -266,14 +266,14 @@ export const DEV = {
   },
   en: {
     kicker: "CIEN.OS // WORKSPACE",
-    headline: "Full-stack Developer.",
+    headline: "Software Engineer.",
     sub: `${PERSON.years} years shipping enterprise SaaS & customer-facing web apps. Strong frontend, solid backend, systems thinking.`,
     intro:
       "I turn complex workflows into clear, fast, maintainable systems. React · Vue · TypeScript · NestJS · .NET. And when work ends, I pack a bag — see the hidden mode.",
     terminalTitle: "cien@workspace ~ %",
     terminalBody: [
       "$ whoami",
-      "cien — Full-stack Developer",
+      "cien — Software Engineer",
       "$ stack --core",
       "Vue 3 · React · TypeScript · NestJS · .NET · Vite",
       "$ status",

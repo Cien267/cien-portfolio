@@ -2,7 +2,7 @@
   "name": "cien-portfolio",
   "version": "1.0.0",
   "private": true,
-  "description": "Cien — portfolio kép: Full-stack Developer + The Roameller (Cien không ở nhà). Static, không build, không dependency.",
+  "description": "Cien — portfolio kép: Software Engineer + The Roameller (Cien không ở nhà). Static, không build, không dependency.",
   "type": "module",
   "scripts": {
     "dev": "node server.js",

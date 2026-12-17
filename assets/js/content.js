@@ -528,9 +528,9 @@ export const PROJECTS = [
     image: null,
   },
   {
-    name: "Só Trọ",
+    name: "Sổ Trọ",
     year: "2025 – present",
-    type: { vi: "Quản lý cho thuê", en: "Rental management" },
+    type: { vi: "Quản lý cho thuê nhà trọ", en: "Rental management" },
     role: { vi: "Software Engineer (cá nhân)", en: "Software Engineer (solo)" },
     team: "1",
     stack: ["Vue", "Astro", "PrimeVue", "Node.js", "MySQL"],

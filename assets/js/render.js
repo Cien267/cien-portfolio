@@ -91,7 +91,7 @@ function projectArchNodes(project) {
       ["CF Workers", "Edge Serverless"],
       ["Supabase + Bot", "DB & Telegram"],
     ],
-    "Só Trọ": [
+    "Sổ Trọ": [
       ["Astro + Vue", "PrimeVue UI"],
       ["Node.js", "Billing & Alerts"],
       ["MySQL", "Contracts & Rooms"],

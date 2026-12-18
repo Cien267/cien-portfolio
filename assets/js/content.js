@@ -234,9 +234,9 @@ export const DEV = {
   vi: {
     kicker: "CIEN.OS // WORKSPACE",
     headline: "Software Engineer.",
-    sub: `${PERSON.years} năm xây dựng các sản phẩm SaaS doanh nghiệp & phần mềm khách hàng. Vững frontend, chắc backend, tư duy hệ thống.`,
+    sub: `${PERSON.years} năm xây sản phẩm SaaS doanh nghiệp. Vững frontend, chắc backend, và vận dụng AI hiệu quả trong quy trình ship sản phẩm thực tế.`,
     intro:
-      "Biến workflow phức tạp thành hệ thống rõ ràng, hiệu năng cao, dễ bảo trì. React · Vue · NodeJS · .NET. Khi tan làm là một cuộc sống khác — xem thêm ở chế độ ẩn.",
+      "Kết hợp tư duy hệ thống với quy trình AI chặt chẽ để biến ý tưởng thành sản phẩm có giá trị, vận hành ổn định. React · Vue · NodeJS · .NET. Ngoài giờ làm là một cuộc sống khác — xem thêm ở chế độ ẩn.",
     terminalTitle: "cien@workspace ~ %",
     terminalBody: [
       "$ whoami",
@@ -267,9 +267,9 @@ export const DEV = {
   en: {
     kicker: "CIEN.OS // WORKSPACE",
     headline: "Software Engineer.",
-    sub: `${PERSON.years} years shipping enterprise SaaS & customer-facing web apps. Strong frontend, solid backend, systems thinking.`,
+    sub: `${PERSON.years} years shipping enterprise SaaS. Strong frontend, solid backend, and AI-accelerated delivery of real products.`,
     intro:
-      "I turn complex workflows into clear, fast, maintainable systems. React · Vue · TypeScript · NestJS · .NET. And when work ends, I pack a bag — see the hidden mode.",
+      "I combine systems thinking with a rigorous AI-driven workflow to turn ideas into valuable, stable products. React · Vue · NodeJS · .NET. After hours, I pack a bag — see the hidden mode.",
     terminalTitle: "cien@workspace ~ %",
     terminalBody: [
       "$ whoami",
@@ -400,6 +400,28 @@ export const SKILLS = [
   {
     group: { vi: "Khác", en: "Tooling" },
     items: ["Git", "GitHub", "GitLab", "Azure", "TOEIC 905"],
+  },
+  {
+    group: { vi: "AI Agent & Harness", en: "AI Agents & Harness" },
+    items: [
+      "Claude Code",
+      "OpenCode",
+      "Cursor",
+      "Windsurf",
+      "AI Agents",
+      "Antigravity",
+      "Harness AI",
+    ],
+  },
+  {
+    group: { vi: "MCP & Tích hợp AI", en: "MCP & AI Integration" },
+    items: [
+      "Model Context Protocol (MCP)",
+      "Function Calling",
+      "RAG",
+      "Prompt Engineering",
+      "LLM Evaluation",
+    ],
   },
 ]
 

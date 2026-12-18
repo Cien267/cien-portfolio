@@ -701,6 +701,19 @@ function skillAliases(skill) {
     rest: ["rest", "restful"],
     "restful api": ["restful api", "restful", "rest"],
     "excel/pdf export": ["excel", "pdf"],
+    "claude code": ["claude code", "claude"],
+    opencode: ["opencode", "open code"],
+    cursor: ["cursor"],
+    windsurf: ["windsurf"],
+    "ai agents": ["ai agents", "agent", "agents"],
+    antigravity: ["antigravity"],
+    "harness ai": ["harness", "harness ai"],
+    "model context protocol": ["model context protocol", "mcp"],
+    mcp: ["mcp", "model context protocol"],
+    "function calling": ["function calling", "function call"],
+    rag: ["rag", "retrieval"],
+    "prompt engineering": ["prompt engineering", "prompt"],
+    "llm evaluation": ["llm evaluation", "eval"],
   }
   if (extra[s]) return extra[s]
   if (s.includes("/"))

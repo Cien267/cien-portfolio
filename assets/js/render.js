@@ -169,7 +169,7 @@ export function renderDev(root, lang) {
             <a href="#experience" data-rail-link="experience"><span><span class="idx">01</span>${esc(d.expTitle)}</span><span class="cnt">${EXPERIENCE.length}</span></a>
             <a href="#skills" data-rail-link="skills"><span><span class="idx">02</span>${esc(Lx.navSkills)}</span><span class="cnt">${SKILLS.length}</span></a>
             <a href="#projects" data-rail-link="projects"><span><span class="idx">03</span>${esc(Lx.navProjects)}</span><span class="cnt" id="rail-proj-count">${PROJECTS.length}</span></a>
-            <a href="#contact" data-rail-link="contact"><span><span class="idx">05</span>${esc(Lx.navContact)}</span></a>
+            <a href="#contact" data-rail-link="contact"><span><span class="idx">04</span>${esc(Lx.navContact)}</span></a>
           </nav>
         </aside>
 

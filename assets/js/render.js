@@ -155,7 +155,7 @@ export function renderDev(root, lang) {
           <div>
             <span class="rail-status"><span class="dot"></span> ${esc(PERSON.availability[lang])} · ${esc(PERSON.location[lang])}</span>
             <h2 class="rail-name">${esc(PERSON.fullName)}</h2>
-            <p class="rail-role">${esc(PERSON.role[lang])} (${esc(PERSON.name)})</p>
+            <p class="rail-role">${esc(PERSON.role[lang])}</p>
             <p class="rail-meta">${esc(PERSON.certification)} · PTIT IT</p>
           </div>
 

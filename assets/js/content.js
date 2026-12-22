@@ -27,7 +27,7 @@ export const PERSON = {
     en: "Engineer’s Degree in Information Technology — Posts & Telecommunications Institute of Technology (PTIT), 2018–2022",
   },
   certification: "TOEIC 905/990 · 2022",
-  availability: { vi: "Đang nhận việc", en: "Available for hire" },
+  availability: { vi: "Đang tìm kiếm cơ hội", en: "Open to new opportunities" },
   years: "5+",
 }
 
@@ -244,7 +244,7 @@ export const DEV = {
       "$ stack --core",
       "Vue 3 · React · TypeScript · NestJS · .NET · Vite",
       "$ status",
-      "đang nhận việc · phản hồi trong 24h",
+      "đang tìm kiếm cơ hội · phản hồi trong 24h",
       "$ hint",
       "gõ `roam` để khám phá The Roameller…",
     ],
@@ -277,7 +277,7 @@ export const DEV = {
       "$ stack --core",
       "Vue 3 · React · TypeScript · NestJS · .NET · Vite",
       "$ status",
-      "available · replies within 24h",
+      "open to new opportunities · replies within 24h",
       "$ hint",
       "type `roam` to explore The Roameller…",
     ],

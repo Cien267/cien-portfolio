@@ -442,8 +442,8 @@ export const EXPERIENCE = [
     org: "KiotViet · KShip",
     location: { vi: "Hà Nội, Việt Nam", en: "Ha Noi, Vietnam" },
     role: {
-      vi: "Frontend Software Engineer",
-      en: "Frontend Software Engineer",
+      vi: "Software Engineer",
+      en: "Software Engineer",
     },
     period: "02/2022 – 04/2025",
     summary: {
@@ -464,7 +464,7 @@ export const EXPERIENCE = [
   {
     org: "eUp",
     location: { vi: "Hà Nội, Việt Nam", en: "Ha Noi, Vietnam" },
-    role: { vi: "Backend Developer Intern", en: "Backend Developer Intern" },
+    role: { vi: "Web Developer Intern", en: "Web Developer Intern" },
     period: "07/2021 – 10/2021",
     summary: {
       vi: "PHP. Nghiên cứu, hỗ trợ dự án, chuẩn bị báo cáo.",

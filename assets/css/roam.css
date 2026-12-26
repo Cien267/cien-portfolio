@@ -294,6 +294,9 @@
   color: var(--accent-2);
   border-color: color-mix(in srgb, var(--accent-2) 30%, transparent);
 }
+[data-mode="roam"] .lang-toggle:hover {
+  background: var(--surface);
+}
 
 .roam-scroll-bar {
   position: fixed;

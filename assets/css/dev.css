@@ -212,10 +212,13 @@
   color: var(--ink);
 }
 
-[data-mode="dev"] .icon-btn:hover,
-[data-mode="dev"] .lang-toggle:hover {
+[data-mode="dev"] .icon-btn:hover {
   border-color: var(--accent);
   color: var(--accent);
+}
+
+[data-mode="dev"] .lang-toggle:hover {
+  background: var(--surface-2);
 }
 
 [data-mode="dev"] .terminal .term-dot {

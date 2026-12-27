@@ -62,7 +62,7 @@ export const L = {
     contactPhone: "Điện thoại",
     contactLocation: "Nơi ở",
     socialChannel: "Kênh Cien không ở nhà",
-    footerNote: "Software Engineer · The Roameller",
+    footerNote: "Software Engineer",
     hiddenHint: "Ctrl/⌘K",
     // roam labels
     roamNavDiary: "Nhật ký đường mòn",
@@ -159,7 +159,7 @@ export const L = {
     contactPhone: "Phone",
     contactLocation: "Based in",
     socialChannel: "Cien không ở nhà channel",
-    footerNote: "Software Engineer · The Roameller",
+    footerNote: "Software Engineer",
     hiddenHint: "Ctrl/⌘K",
     roamNavDiary: "Trail diary",
     roamNavChannel: "Cien không ở nhà",

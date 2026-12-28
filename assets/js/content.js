@@ -23,7 +23,7 @@ export const PERSON = {
   phoneHref: "+84866015505",
   location: { vi: "Hà Nội, Việt Nam", en: "Ha Noi, Vietnam" },
   education: {
-    vi: "Cử nhân Công nghệ Thông tin — Học viện Công nghệ Bưu chính Viễn thông (PTIT), 2018–2022",
+    vi: "Kĩ sư Công nghệ Thông tin — Học viện Công nghệ Bưu chính Viễn thông (PTIT), 2018–2022",
     en: "Engineer’s Degree in Information Technology — Posts & Telecommunications Institute of Technology (PTIT), 2018–2022",
   },
   certification: "TOEIC 905/990 · 2022",

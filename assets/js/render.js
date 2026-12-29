@@ -156,7 +156,7 @@ export function renderDev(root, lang) {
             <span class="rail-status"><span class="dot"></span> ${esc(PERSON.availability[lang])} · ${esc(PERSON.location[lang])}</span>
             <h2 class="rail-name">${esc(PERSON.fullName)}</h2>
             <p class="rail-role">${esc(PERSON.role[lang])}</p>
-            <p class="rail-meta">${esc(PERSON.certification)} · PTIT IT</p>
+            <p class="rail-meta">${esc(PERSON.certification)} · PTIT</p>
           </div>
 
           <div class="rail-actions">
@@ -192,7 +192,7 @@ export function renderDev(root, lang) {
               </div>
               <div class="tldr-cell">
                 <div class="tldr-label">${esc(Lx.tldrEdu)}</div>
-                <div class="tldr-val">PTIT IT (2018–2022)</div>
+                <div class="tldr-val">PTIT (2018–2022)</div>
                 <div class="tldr-note">${lang === "vi" ? "Kỹ sư CNTT" : "Engineer Degree"}</div>
               </div>
               <div class="tldr-cell">

@@ -234,7 +234,7 @@ export const DEV = {
   vi: {
     kicker: "CIEN.OS // WORKSPACE",
     headline: "Software Engineer.",
-    sub: `${PERSON.years} năm xây sản phẩm SaaS doanh nghiệp. Vững frontend, chắc backend, và vận dụng AI hiệu quả trong quy trình ship sản phẩm thực tế.`,
+    sub: `${PERSON.years} xây dựng sản phẩm SaaS. Full-stack Developer, kết hợp tư duy kỹ thuật và AI để biến ý tưởng thành sản phẩm thực tế.`,
     intro:
       "Kết hợp tư duy hệ thống với quy trình AI chặt chẽ để biến ý tưởng thành sản phẩm có giá trị, vận hành ổn định. React · Vue · NodeJS · .NET. Ngoài giờ làm là một cuộc sống khác — xem thêm ở chế độ ẩn.",
     terminalTitle: "cien@workspace ~ %",
@@ -267,9 +267,9 @@ export const DEV = {
   en: {
     kicker: "CIEN.OS // WORKSPACE",
     headline: "Software Engineer.",
-    sub: `${PERSON.years} years shipping enterprise SaaS. Strong frontend, solid backend, and AI-accelerated delivery of real products.`,
+    sub: `${PERSON.years} years building SaaS products. A full-stack developer combining engineering skills and AI to turn ideas into real products.`,
     intro:
-      "I combine systems thinking with a rigorous AI-driven workflow to turn ideas into valuable, stable products. React · Vue · NodeJS · .NET. After hours, I pack a bag — see the hidden mode.",
+      "Combining systems thinking with AI-powered workflows to turn ideas into useful, reliable products that deliver real value. React · Vue · NodeJS · .NET. After hours, I pack a bag — see the hidden mode.",
     terminalTitle: "cien@workspace ~ %",
     terminalBody: [
       "$ whoami",

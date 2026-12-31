@@ -26,7 +26,7 @@ export const PERSON = {
     vi: "Kĩ sư Công nghệ Thông tin — Học viện Công nghệ Bưu chính Viễn thông (PTIT), 2018–2022",
     en: "Engineer’s Degree in Information Technology — Posts & Telecommunications Institute of Technology (PTIT), 2018–2022",
   },
-  certification: "TOEIC 905/990 · 2022",
+  certification: "TOEIC 905/990",
   availability: { vi: "Đang tìm kiếm cơ hội", en: "Open to new opportunities" },
   years: "5+",
 }
